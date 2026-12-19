@@ -1,0 +1,2329 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>PlayStation.com Forums — Classic US Message Boards Archive</title>
+<style>
+  :root {
+    --pitch-black: #000000;
+    --dark-glass: rgba(14, 14, 13, 0.94);
+    --metallic-border: #373737;
+    --hairline-border: #1F1F1F;
+    --chrome-grad: linear-gradient(180deg, #494846 0%, #2B2B2B 52%, #201F1D 100%);
+    --chrome-sheen: #5A5A5A;
+    --silver-tab: linear-gradient(180deg, #E2E2E2 0%, #B8B8B8 100%);
+
+    /* Active Era Accent (Defaults to PS3 Crimson Red & Black) */
+    --accent: #C71A1C;
+    --accent-bright: #E03131;
+    --accent-glow: rgba(199, 26, 28, 0.42);
+    --accent-soft: rgba(199, 26, 28, 0.14);
+
+    /* Authentic 2004-2007 PlayStation Forum Tokens */
+    --ps3-crimson: #C71A1C;
+    --psp-gold: #CAB344;
+    --psp-amber: #B8872B;
+    --ps2-blue: #4B72B8;
+    --ps2-light: #687DBB;
+    --forum-red: #E03131;
+    --forum-gold: #CAB344;
+
+    --text-primary: #D8D8D4;
+    --text-muted: #8C8C88;
+    --font-ui: Verdana, Tahoma, Geneva, sans-serif;
+    --font-mono: Consolas, 'Courier New', monospace;
+  }
+
+  body.era-ps2 {
+    --accent: #4B72B8;
+    --accent-bright: #687DBB;
+    --accent-glow: rgba(75, 114, 184, 0.45);
+    --accent-soft: rgba(75, 114, 184, 0.15);
+  }
+
+  body.era-psp {
+    --accent: #B8872B;
+    --accent-bright: #CAB344;
+    --accent-glow: rgba(202, 179, 68, 0.42);
+    --accent-soft: rgba(202, 179, 68, 0.14);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html {
+    background: var(--pitch-black);
+    overflow-y: auto;
+    overflow-x: hidden;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background: var(--pitch-black);
+    color: var(--text-primary);
+    font-family: var(--font-ui);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    padding: 8px 0 0;
+    overflow-x: hidden;
+    user-select: text;
+  }
+
+  #forum-shell {
+    position: relative;
+    width: min(98vw, 1380px);
+    min-height: calc(100vh - 64px);
+    background: var(--pitch-black);
+    border: 1px solid var(--metallic-border);
+    box-shadow: 0 0 0 1px #0d0d0d, 0 24px 90px rgba(0, 0, 0, 0.95), 0 0 42px var(--accent-glow);
+    display: flex;
+    flex-direction: column;
+    flex: 1 0 auto;
+    transition: box-shadow 0.3s ease;
+  }
+
+  /* Optional CRT Scanlines Overlay */
+  #crt-overlay {
+    pointer-events: none;
+    position: fixed;
+    inset: 0;
+    z-index: 60;
+    display: none;
+    background:
+      linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.22) 50%),
+      radial-gradient(circle at center, transparent 60%, rgba(0,0,0,0.45) 100%);
+    background-size: 100% 3px, 100% 100%;
+  }
+  body.crt-on #crt-overlay { display: block; }
+
+  /* ================= AUTHENTIC HEADER CHROME ================= */
+  .ps-top-bar {
+    background: linear-gradient(180deg, #1b1b1a 0%, #0a0a0a 60%, #000000 100%);
+    border-bottom: 2px solid var(--accent);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8px 16px;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .brand-left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .brand-left img.ps-logo {
+    height: 38px;
+    border: 1px solid var(--metallic-border);
+    cursor: pointer;
+  }
+
+  .brand-left img.msg-boards {
+    height: 24px;
+    filter: invert(1) brightness(1.08);
+    cursor: pointer;
+  }
+
+  .site-sub {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    color: var(--text-muted);
+    border-left: 1px solid var(--metallic-border);
+    padding-left: 10px;
+    line-height: 1.4;
+  }
+  .site-sub strong { color: var(--accent-bright); letter-spacing: 0.06em; }
+
+  /* Silver Console Era Skin Tabs */
+  .console-tabs {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+
+  .console-tab {
+    background: var(--chrome-grad);
+    color: var(--text-primary);
+    border: 1px solid var(--metallic-border);
+    border-top-color: var(--chrome-sheen);
+    padding: 5px 12px;
+    font-family: var(--font-ui);
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .console-tab:hover { border-color: var(--accent-bright); color: #fff; }
+  .console-tab.active {
+    background: var(--silver-tab);
+    color: #0b0b0b;
+    border-color: #ffffff;
+    box-shadow: 0 0 12px var(--accent-glow);
+  }
+
+  /* Chrome Sub-Navigation Bar */
+  .nav-chrome {
+    background: var(--chrome-grad);
+    border-bottom: 1px solid var(--metallic-border);
+    border-top: 1px solid var(--chrome-sheen);
+    padding: 6px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    position: sticky;
+    top: 0;
+    z-index: 35;
+  }
+
+  .nav-pills {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+
+  .nav-btn {
+    background: #141413;
+    color: var(--text-primary);
+    border: 1px solid var(--metallic-border);
+    padding: 4px 10px;
+    font-size: 11px;
+    font-weight: 700;
+    font-family: var(--font-ui);
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .nav-btn:hover { border-color: var(--accent-bright); color: #fff; }
+  .nav-btn.active {
+    background: var(--accent);
+    color: #ffffff;
+    border-color: #ff6b6b;
+  }
+  body.era-psp .nav-btn.active { color: #0b0b0b; border-color: #ffe88a; }
+
+  .search-mini {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .search-mini input {
+    background: #080808;
+    border: 1px solid var(--metallic-border);
+    color: var(--text-primary);
+    font-family: var(--font-mono);
+    font-size: 11px;
+    padding: 4px 9px;
+    width: 240px;
+  }
+  .search-mini input:focus { outline: none; border-color: var(--accent-bright); }
+
+  /* Breadcrumb Strip */
+  .crumb-strip {
+    background: #0c0c0b;
+    border-bottom: 1px solid var(--hairline-border);
+    padding: 6px 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    font-size: 10.5px;
+    color: var(--text-muted);
+  }
+  .crumb-links span {
+    color: var(--accent-bright);
+    font-weight: bold;
+    cursor: pointer;
+  }
+  .crumb-links span:hover { text-decoration: underline; }
+
+  .era-pill {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    color: var(--text-muted);
+    background: #141413;
+    border: 1px solid var(--metallic-border);
+    padding: 2px 8px;
+  }
+
+  /* ================= MAIN FORUM WORKSPACE ================= */
+  #workspace {
+    flex: 1 1 auto;
+    padding: 14px 16px 26px;
+    background:
+      radial-gradient(circle at 50% 0%, rgba(199, 26, 28, 0.06) 0%, transparent 45%),
+      var(--pitch-black);
+  }
+  body.era-ps2 #workspace {
+    background: radial-gradient(circle at 50% 0%, rgba(75, 114, 184, 0.09) 0%, transparent 45%), var(--pitch-black);
+  }
+  body.era-psp #workspace {
+    background: radial-gradient(circle at 50% 0%, rgba(202, 179, 68, 0.08) 0%, transparent 45%), var(--pitch-black);
+  }
+
+  /* ================= FORUM DIRECTORY ================= */
+  .home-grid {
+    display: grid;
+    grid-template-columns: 1fr 270px;
+    gap: 14px;
+    align-items: start;
+  }
+  @media (max-width: 920px) {
+    .home-grid { grid-template-columns: 1fr; }
+  }
+
+  .cat-block {
+    background: var(--dark-glass);
+    border: 1px solid var(--metallic-border);
+    margin-bottom: 14px;
+  }
+
+  .cat-header {
+    background: var(--chrome-grad);
+    border-bottom: 1px solid var(--metallic-border);
+    border-top: 1px solid var(--chrome-sheen);
+    padding: 6px 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 11px;
+    font-weight: bold;
+    color: #ffffff;
+  }
+
+  .cat-col-bar {
+    background: linear-gradient(180deg, #dcdcd8 0%, #b4b4b0 100%);
+    color: #111111;
+    display: grid;
+    grid-template-columns: 42px 1fr 82px 210px;
+    font-size: 10px;
+    font-weight: bold;
+    padding: 3px 8px;
+    border-bottom: 1px solid #373737;
+    gap: 8px;
+  }
+
+  .board-row {
+    display: grid;
+    grid-template-columns: 42px 1fr 82px 210px;
+    align-items: center;
+    padding: 8px 8px;
+    gap: 8px;
+    border-bottom: 1px solid var(--hairline-border);
+    cursor: pointer;
+    transition: background 0.12s ease;
+  }
+  .board-row:hover { background: var(--accent-soft); }
+  .board-row:last-child { border-bottom: none; }
+
+  .board-ico {
+    width: 30px;
+    height: 22px;
+    border: 1px solid var(--metallic-border);
+    background: #140808;
+    color: var(--accent-bright);
+    font-family: var(--font-mono);
+    font-size: 9.5px;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  body.era-ps2 .board-ico { background: #09101c; }
+  body.era-psp .board-ico { background: #181407; }
+
+  .board-name {
+    color: var(--accent-bright);
+    font-size: 12px;
+    font-weight: bold;
+  }
+  .board-row:hover .board-name { text-decoration: underline; }
+
+  .board-desc {
+    color: var(--text-muted);
+    font-size: 10px;
+    margin-top: 2px;
+    line-height: 1.4;
+  }
+
+  .board-posts {
+    text-align: right;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--text-primary);
+  }
+  .board-posts small {
+    display: block;
+    font-size: 9px;
+    color: var(--text-muted);
+  }
+
+  .board-latest {
+    font-size: 10px;
+    line-height: 1.38;
+    color: var(--text-muted);
+    border-left: 1px solid var(--hairline-border);
+    padding-left: 8px;
+    overflow: hidden;
+  }
+  .board-latest-title {
+    color: var(--text-primary);
+    font-weight: bold;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .board-latest-meta {
+    font-family: var(--font-mono);
+    font-size: 9px;
+    color: var(--text-muted);
+    margin-top: 2px;
+  }
+
+  .count-pill {
+    display: inline-block;
+    font-family: var(--font-mono);
+    font-size: 9px;
+    background: #1a1a18;
+    border: 1px solid #3a3a37;
+    color: var(--text-muted);
+    padding: 1px 5px;
+    margin-left: 6px;
+    vertical-align: middle;
+  }
+
+  /* Right Sidebar */
+  .side-box {
+    background: var(--dark-glass);
+    border: 1px solid var(--metallic-border);
+    margin-bottom: 12px;
+  }
+  .side-head {
+    background: var(--chrome-grad);
+    border-bottom: 1px solid var(--metallic-border);
+    border-top: 1px solid var(--chrome-sheen);
+    padding: 5px 10px;
+    font-size: 11px;
+    font-weight: bold;
+    color: #fff;
+  }
+  .side-body {
+    padding: 10px;
+    font-size: 10.5px;
+    line-height: 1.5;
+  }
+  .stat-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 6px;
+    margin-bottom: 8px;
+  }
+  .stat-tile {
+    background: #0a0a09;
+    border: 1px solid var(--hairline-border);
+    padding: 6px;
+    text-align: center;
+  }
+  .stat-num { font-family: var(--font-mono); font-size: 14px; font-weight: bold; color: var(--forum-gold); }
+  .stat-lbl { font-size: 9px; color: var(--text-muted); text-transform: uppercase; margin-top: 2px; }
+
+  .year-pills, .tag-cloud {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+  }
+  .year-chip, .tag-chip {
+    background: #141413;
+    border: 1px solid #353532;
+    color: var(--text-primary);
+    font-family: var(--font-mono);
+    font-size: 10px;
+    padding: 2px 7px;
+    cursor: pointer;
+    transition: all 0.14s ease;
+  }
+  .year-chip:hover, .tag-chip:hover {
+    border-color: var(--accent-bright);
+    background: var(--accent-soft);
+    color: #fff;
+  }
+
+  .online-users-list {
+    margin-top: 5px;
+    font-size: 10.5px;
+    line-height: 1.6;
+  }
+  .online-user {
+    cursor: pointer;
+    font-weight: bold;
+    margin-right: 7px;
+    display: inline-block;
+  }
+  .online-user:hover { text-decoration: underline; }
+
+  /* ================= BOARD INDEX & MEMBERS TABLE ================= */
+  .board-toolbar {
+    background: var(--chrome-grad);
+    border: 1px solid var(--metallic-border);
+    border-top-color: var(--chrome-sheen);
+    padding: 6px 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 8px;
+    font-size: 11px;
+  }
+
+  .board-filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    background: #0d0d0c;
+    border: 1px solid var(--metallic-border);
+    padding: 6px 10px;
+    margin-bottom: 8px;
+    font-size: 10.5px;
+    font-family: var(--font-mono);
+  }
+  .filter-pills { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; }
+  .filter-pill {
+    background: #171715;
+    color: var(--text-primary);
+    border: 1px solid #3a3a37;
+    padding: 3px 8px;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    cursor: pointer;
+  }
+  .filter-pill:hover { border-color: var(--accent-bright); color: #fff; }
+  .filter-pill.active {
+    background: var(--accent);
+    color: #fff;
+    border-color: var(--accent-bright);
+    font-weight: bold;
+  }
+  body.era-psp .filter-pill.active { color: #0b0b0b; }
+
+  .sort-select {
+    background: #141413;
+    color: var(--text-primary);
+    border: 1px solid var(--metallic-border);
+    padding: 3px 7px;
+    font-family: var(--font-mono);
+    font-size: 10px;
+  }
+
+  .thread-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--dark-glass);
+    border: 1px solid var(--metallic-border);
+    font-size: 11.5px;
+  }
+  .thread-table th {
+    background: linear-gradient(180deg, #dcdcd8 0%, #b4b4b0 100%);
+    color: #111;
+    text-align: left;
+    padding: 5px 9px;
+    font-size: 10px;
+    text-transform: uppercase;
+    border-bottom: 1px solid var(--metallic-border);
+  }
+  .thread-table td {
+    padding: 8px 9px;
+    border-bottom: 1px solid var(--hairline-border);
+    vertical-align: middle;
+  }
+  .thread-table tr.t-row {
+    cursor: pointer;
+    transition: background 0.12s ease;
+  }
+  .thread-table tr.t-row:hover { background: var(--accent-soft); }
+
+  .t-link {
+    color: var(--accent-bright);
+    font-weight: bold;
+    font-size: 12px;
+  }
+  .t-row:hover .t-link { text-decoration: underline; }
+
+  .pg-mini {
+    display: inline-block;
+    margin-left: 6px;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    color: var(--forum-gold);
+  }
+  .pg-mini span {
+    padding: 1px 4px;
+    border: 1px solid #3c3c39;
+    margin: 0 1px;
+    background: #141413;
+  }
+  .pg-mini span:hover {
+    background: var(--accent);
+    color: #fff;
+    border-color: var(--accent-bright);
+  }
+
+  .media-badge {
+    display: inline-block;
+    font-family: var(--font-mono);
+    font-size: 9px;
+    padding: 1px 5px;
+    margin-left: 5px;
+    background: rgba(75, 114, 184, 0.18);
+    border: 1px solid rgba(104, 125, 187, 0.5);
+    color: #9ec0ff;
+    vertical-align: middle;
+  }
+
+  .pager-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 10px;
+    background: #0d0d0c;
+    border: 1px solid var(--metallic-border);
+    border-top: none;
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    color: var(--text-muted);
+  }
+
+  /* ================= AUTHENTIC THREAD VIEWER ================= */
+  .thread-action-bar {
+    background: var(--chrome-grad);
+    border: 1px solid var(--metallic-border);
+    border-top-color: var(--chrome-sheen);
+    padding: 6px 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 6px;
+    font-size: 11px;
+  }
+
+  .jump-bar {
+    background: #0c0c0b;
+    border: 1px solid var(--hairline-border);
+    padding: 5px 10px;
+    margin-bottom: 8px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+    font-size: 11px;
+    font-family: var(--font-mono);
+  }
+  .page-btn {
+    background: #181816;
+    color: var(--text-primary);
+    border: 1px solid var(--metallic-border);
+    padding: 2px 8px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    cursor: pointer;
+    margin-left: 3px;
+  }
+  .page-btn.active {
+    background: var(--accent);
+    color: #fff;
+    border-color: var(--accent-bright);
+    font-weight: bold;
+  }
+
+  .media-strip {
+    background: #0c0c0b;
+    border: 1px solid var(--metallic-border);
+    padding: 8px 10px;
+    margin-bottom: 10px;
+  }
+  .media-strip-title {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    color: var(--forum-gold);
+    margin-bottom: 6px;
+    text-transform: uppercase;
+  }
+  .media-thumbs { display: flex; flex-wrap: wrap; gap: 8px; }
+  .media-thumb {
+    max-height: 76px;
+    max-width: 150px;
+    object-fit: contain;
+    border: 1px solid var(--metallic-border);
+    background: #000;
+    cursor: pointer;
+    transition: transform 0.15s ease, border-color 0.15s ease;
+  }
+  .media-thumb:hover { transform: scale(1.05); border-color: var(--accent-bright); }
+
+  .forum-post {
+    background: #111110;
+    border: 1px solid var(--metallic-border);
+    margin-bottom: 10px;
+  }
+
+  .post-topbar {
+    background: linear-gradient(180deg, #272725 0%, #191918 100%);
+    border-bottom: 1px solid var(--metallic-border);
+    padding: 5px 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    font-size: 11px;
+  }
+  .post-subject-txt { font-weight: bold; color: #ffffff; }
+  .post-top-tools { display: flex; align-items: center; gap: 6px; }
+
+  .mini-tool-btn {
+    background: #1a1a18;
+    color: var(--text-primary);
+    border: 1px solid #444;
+    padding: 2px 7px;
+    font-size: 10px;
+    font-family: var(--font-mono);
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+  }
+  .mini-tool-btn:hover {
+    background: var(--accent);
+    color: #fff;
+    border-color: var(--accent-bright);
+  }
+
+  .post-split {
+    display: grid;
+    grid-template-columns: 185px 1fr;
+    min-height: 140px;
+  }
+  @media (max-width: 680px) {
+    .post-split { grid-template-columns: 1fr; }
+  }
+
+  .post-left {
+    background: #141413;
+    border-right: 1px solid var(--hairline-border);
+    padding: 10px 11px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .user-handle { font-size: 12px; font-weight: bold; cursor: pointer; }
+  .user-handle:hover { text-decoration: underline; }
+  .user-rank-meta {
+    font-size: 10px;
+    color: var(--text-muted);
+    line-height: 1.45;
+    margin-top: 2px;
+  }
+  .avatar-frame {
+    width: 60px;
+    height: 60px;
+    border: 1px solid var(--metallic-border);
+    background: #080808;
+    margin: 7px 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-mono);
+    font-size: 9.5px;
+    font-weight: bold;
+    color: var(--accent-bright);
+    text-align: center;
+    padding: 2px;
+    overflow: hidden;
+  }
+  .avatar-frame img.avatar-img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+    display: block;
+  }
+  .sig-banners {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 5px;
+  }
+  .sig-banner-img {
+    max-width: 460px;
+    max-height: 110px;
+    object-fit: contain;
+    border: 1px solid #2a2a28;
+    background: #080808;
+    cursor: pointer;
+  }
+  .sig-banner-img:hover { border-color: var(--accent-bright); }
+  .member-mini-av {
+    width: 24px;
+    height: 24px;
+    object-fit: contain;
+    vertical-align: middle;
+    margin-right: 7px;
+    border: 1px solid #353532;
+    background: #080808;
+  }
+  .msg-stats { font-size: 10px; color: var(--text-muted); line-height: 1.45; }
+  .msg-stats b { color: var(--accent-bright); }
+  .post-date-left {
+    font-family: var(--font-mono);
+    font-size: 9.5px;
+    color: var(--text-muted);
+    margin-top: 6px;
+    padding-top: 5px;
+    border-top: 1px solid var(--hairline-border);
+  }
+
+  .post-right {
+    padding: 12px 15px 8px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 10px;
+    background: #10100f;
+  }
+
+  .post-quote-block {
+    border-top: 1px solid #3a3a37;
+    border-bottom: 1px solid #3a3a37;
+    background: rgba(255, 255, 255, 0.025);
+    padding: 7px 12px;
+    margin-bottom: 9px;
+    font-size: 11px;
+    color: #b5b5b0;
+  }
+  .post-quote-block .q-who { font-weight: bold; color: var(--text-primary); margin-bottom: 3px; }
+
+  .post-content {
+    font-size: 12.5px;
+    line-height: 1.58;
+    color: var(--text-primary);
+    word-break: break-word;
+  }
+
+  .post-sig {
+    border-top: 1px solid #262624;
+    padding-top: 7px;
+    margin-top: 8px;
+    font-size: 11px;
+    color: var(--text-muted);
+    line-height: 1.45;
+  }
+
+  .post-bottom-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 6px;
+    border-top: 1px solid var(--hairline-border);
+    font-size: 10px;
+  }
+  .receipt-mini { font-family: var(--font-mono); color: var(--text-muted); }
+  .report-link { color: var(--forum-red); cursor: pointer; font-weight: bold; }
+  .report-link:hover { text-decoration: underline; }
+
+  /* ================= MODALS & TOAST ================= */
+  .modal-bg {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.86);
+    backdrop-filter: blur(4px);
+    z-index: 80;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    overflow-y: auto;
+  }
+  .modal-bg.open { display: flex; }
+
+  .popup-box {
+    width: min(92%, 520px);
+    background: #111110;
+    border: 2px solid var(--accent-bright);
+    box-shadow: 0 0 40px var(--accent-glow);
+  }
+  .spot-card {
+    width: min(92%, 880px);
+    background: #111110;
+    border: 2px solid var(--accent-bright);
+    box-shadow: 0 0 60px var(--accent-glow);
+  }
+  .popup-body { padding: 14px 16px; font-size: 12px; line-height: 1.55; }
+  .popup-body label { display: block; font-size: 10.5px; color: var(--text-muted); margin-top: 8px; }
+  .popup-body input, .popup-body textarea, .popup-body select {
+    width: 100%;
+    margin-top: 3px;
+    background: #070707;
+    border: 1px solid var(--metallic-border);
+    color: #fff;
+    padding: 6px 8px;
+    font-family: var(--font-ui);
+    font-size: 11.5px;
+  }
+
+  #toast {
+    position: fixed;
+    bottom: 62px;
+    left: 50%;
+    transform: translateX(-50%) translateY(15px);
+    background: #140909;
+    border: 1px solid var(--accent-bright);
+    box-shadow: 0 0 24px var(--accent-glow);
+    color: #fff;
+    padding: 9px 16px;
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    z-index: 85;
+    opacity: 0;
+    pointer-events: none;
+    transition: all 0.22s ease;
+    max-width: 82%;
+    text-align: center;
+  }
+  #toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+  /* ================= FOOTER ================= */
+  .ps-footer {
+    background: #0a0a09;
+    border-top: 1px solid var(--metallic-border);
+    padding: 6px 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    font-size: 9.5px;
+    color: var(--text-muted);
+    font-family: var(--font-mono);
+  }
+  .ps-footer-right { display: flex; align-items: center; gap: 10px; }
+  .ps-footer-right img.lithium { height: 15px; }
+  .ps-footer-right img.scea { height: 20px; }
+  .credit-links { margin-top: 3px; font-size: 9.5px; color: var(--text-muted); }
+  .credit-links a {
+    color: var(--accent-bright);
+    text-decoration: none;
+    font-weight: bold;
+    margin: 0 4px;
+  }
+  .credit-links a:hover { text-decoration: underline; color: #fff; }
+
+  /* ================= MINIMAL AUDIO & VIEW BAR ================= */
+  #audio-bar {
+    position: sticky;
+    bottom: 0;
+    z-index: 45;
+    margin-top: 8px;
+    width: min(98vw, 1380px);
+    background: rgba(16, 16, 15, 0.96);
+    backdrop-filter: blur(6px);
+    border: 1px solid var(--metallic-border);
+    border-top: 2px solid var(--accent);
+    padding: 6px 12px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    font-size: 11px;
+  }
+  #audio-bar.hidden { display: none; }
+
+  .bar-group { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+  .dock-btn {
+    background: #1c1c1a;
+    color: var(--text-primary);
+    border: 1px solid #3c3c39;
+    padding: 4px 9px;
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    cursor: pointer;
+    transition: all 0.12s ease;
+  }
+  .dock-btn:hover { border-color: var(--accent-bright); color: #fff; }
+  .dock-btn.active {
+    background: var(--accent);
+    color: #fff;
+    border-color: var(--accent-bright);
+    font-weight: bold;
+  }
+  body.era-psp .dock-btn.active { color: #090909; }
+
+  .bgm-select {
+    background: #0d0d0c;
+    color: var(--text-primary);
+    border: 1px solid #3c3c39;
+    padding: 4px 6px;
+    font-family: var(--font-mono);
+    font-size: 10px;
+  }
+  .bgm-vol {
+    width: 78px;
+    accent-color: var(--accent-bright);
+    cursor: pointer;
+  }
+  #unhide-pill {
+    position: fixed;
+    bottom: 10px;
+    right: 12px;
+    background: rgba(20, 20, 19, 0.88);
+    color: var(--text-primary);
+    border: 1px solid var(--accent);
+    padding: 5px 10px;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    cursor: pointer;
+    display: none;
+    opacity: 0.35;
+    z-index: 99;
+  }
+  #unhide-pill:hover { opacity: 1; }
+</style>
+</head>
+<body>
+
+<div id="crt-overlay"></div>
+
+<div id="forum-shell">
+  <!-- AUTHENTIC PLAYSTATION HEADER -->
+  <div class="ps-top-bar">
+    <div class="brand-left">
+      <img class="ps-logo" src="data:image/jpeg;base64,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" alt="PlayStation" onclick="goHome()" title="PlayStation.com Forums Home" />
+      <img class="msg-boards" src="data:image/gif;base64,R0lGODlhUgArALMAAO/v7y8vL9/f3w8PD8/Pz2BgYI+Pjx8fH6ampn9/f7+/vz8/PwAAAP///wAAAAAAACH5BAAAAAAALAAAAABSACsAAAT/kKgpmgVz3swVsJaEEGApKiXIfWmjIEpVCl3WLEy+gEaeWwqfkIFqEA7CBcsYEAZIJWERhBgIC8vE0HfzHUAFIXCbQwmsw10DgHaWgr7Em1wAacldH6vJdfkWgIAkYTkFOGUNPTqHDAg8SSWMBUg5MncMgYB5iA1DYz8th3UNlHKEaqJgbiBodQA+BhaXoUJycH23LXlyDQgJCBWpLr9QeXxRObyHvLMpjJiJnn6gKYQHS3Y5A9jImJydyRbLsn2ROU0DXXwMn+wtCH/ctwHcDQI6d44WcboNzeYMCAlAQsjdrUwl1tFz5iOADCqF4AUEwU/XJYR5FElUZBAPiDMN/4utWTdA5J0EcNSAY5BAQgYol8TkSVkGl8ePJB+O9FESxCEU5eI8UxOzz89nK9txaAGAUYAUAApes0CJBBoZQiH587F0ZsGnNqn1a1BQX4mCsV4tQqMvji9KRMv5LCNxYlh3ujysoTTKyB4d07bwqngorlhxZQjAShpYF5oid3ZQ0qdoB8c0+8LlMYx3LpGVQEHlatHKwqkGfAzvIFRggqIvDUqTArz18Mw8mTsuCuSoYAG0tTH5zqPvHqhDAwz9IbcbEIKfZBk8ZXxriByQQ7atacOzAleKiKprLZr1M7xRd62HoHSu2BEhB0gozrGET6xeTnpwtu7yAwYZNqxRA/8FbyRggEgqGDgFBhqA4NJDAviijwJQ0DCgTmNlqOGGHHbo4YcghijiiCSWaOKJKKY4lgIJtNgiAvX0YsgCBmA4zIsFuvgLhjoqqAsCMxoQYwvksVRCU9mZhRhtzA3R10pOFIOkE0OWUGQj2WwxgE7sdXZlX2QwMFVwV2x4RwAKfMXKOSwuBp4PD53JIntvGvCcD/pQgiYjNqYQmWlB5aAPH7wEJmiWatRVxHeoFZIbCmp9luGf+FHD6DgWvKZZbSoxeilteAKBYD+UKpLOo0sWyhqTlIKG6mZUnVOlRYApIJuru3g2H2ycWqDoq4U1uVCHRW75ZhGYJoUGC3IaQMnmqbgGu9M5fdK6xZOfGmnPObeRWcuxS6oEAEmjWjvAAuyByQmmEq2Ww31FYrsuk9MyoJ2GlBaE1bzanhTNRLUdkAAl9wFL7xoFqTQWpZEuyq8yZKhW23QGQ0NLDuVayaSnD8fq0Z/zMfBQtjtgYAAvbLyLL23GSZqtHJEGggYJlBIMLqy3sJAsqYBF5QMU/KRsJBy8HuJIvtyiams4LV/H1soReyamFP+qNA6lde1LhgyMdFltltm5x52j0QHcK8NuhlkwAWNrm+FzmSxQAIYEdK2qc1QE0gsgfc2oTNwLTBGCU0qOFQEAOw==" alt="MESSAGE BOARDS" onclick="goHome()" title="PlayStation.com Forums Home" />
+      <div class="site-sub">
+        <strong>boardsus.playstation.com</strong><br/>
+        Official PlayStation.com Community Archive (2002–2010)
+      </div>
+    </div>
+
+    <div class="console-tabs" title="Switch Classic PlayStation Forum Skin">
+      <button class="console-tab active" id="era-ps3" onclick="setEra('ps3')">PS3 Crimson</button>
+      <button class="console-tab" id="era-ps2" onclick="setEra('ps2')">PS2 Steel</button>
+      <button class="console-tab" id="era-psp" onclick="setEra('psp')">PSP Gold</button>
+    </div>
+  </div>
+
+  <!-- CLASSIC CHROME NAVIGATION -->
+  <div class="nav-chrome">
+    <div class="nav-pills">
+      <button class="nav-btn active" id="nav-home" onclick="goHome()">&#127968; Forum Home</button>
+      <button class="nav-btn" id="nav-board" onclick="openBoard(currentBoardId)">&#128203; Board Index</button>
+      <button class="nav-btn" id="nav-thread" onclick="openActiveThread()">&#128172; Active Thread</button>
+      <button class="nav-btn" id="nav-members" onclick="openMembers()">&#128101; Members</button>
+      <button class="nav-btn" onclick="openQuickReply()">&#9998; Post Reply</button>
+    </div>
+    <div class="search-mini">
+      <input id="global-search" type="text" placeholder="Search threads, posts, members..." oninput="handleSearch()" />
+    </div>
+  </div>
+
+  <!-- BREADCRUMB -->
+  <div class="crumb-strip">
+    <div class="crumb-links" id="crumbs">
+      <span onclick="goHome()">PlayStation.com Forums</span> &raquo; <span onclick="goHome()">All Categories</span>
+    </div>
+    <div class="era-pill" id="era-stamp">PLAYSTATION®3 SKIN // BOARDSUS.PLAYSTATION.COM</div>
+  </div>
+
+  <!-- MAIN FORUM CONTENT -->
+  <div id="workspace"></div>
+
+  <!-- AUTHENTIC FOOTER -->
+  <div class="ps-footer">
+    <div>
+      <div>PlayStation.com Message Boards Community Archive &bull; Preserved from boardsus.playstation.com Wayback snapshots</div>
+      <div class="credit-links">
+        Curated &amp; Archived by <strong style="color:#fff;">@KRASHPROJECT</strong> &bull;
+        <a href="https://www.youtube.com/@KRASHPROJECT" target="_blank" rel="noopener">YouTube</a> &bull;
+        <a href="https://hwbot.org/user/krashproject" target="_blank" rel="noopener">HWBOT</a> &bull;
+        <a href="https://krash101.artstation.com" target="_blank" rel="noopener">ArtStation</a>
+      </div>
+    </div>
+    <div class="ps-footer-right">
+      <img class="lithium" src="data:image/gif;base64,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" alt="Powered by Lithium" />
+      <img class="scea" src="data:image/gif;base64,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" alt="SCEA" />
+    </div>
+  </div>
+</div>
+
+<!-- MODALS -->
+<div id="toast"></div>
+
+<div class="modal-bg" id="media-modal" onclick="if(event.target===this) closeModal('media-modal')">
+  <div class="spot-card" id="media-inner"></div>
+</div>
+
+<div class="modal-bg" id="profile-modal" onclick="if(event.target===this) closeModal('profile-modal')">
+  <div class="popup-box" id="profile-inner"></div>
+</div>
+
+<div class="modal-bg" id="mod-modal" onclick="if(event.target===this) closeModal('mod-modal')">
+  <div class="popup-box">
+    <div class="cat-header" style="background:linear-gradient(180deg,#a61416,#6b0b0c);">
+      <span>&#9888; PLAYSTATION.COM MODERATOR NOTICE</span>
+      <button class="mini-tool-btn" onclick="closeModal('mod-modal')">X</button>
+    </div>
+    <div class="popup-body" id="mod-body"></div>
+  </div>
+</div>
+
+<div class="modal-bg" id="reply-modal" onclick="if(event.target===this) closeModal('reply-modal')">
+  <div class="popup-box">
+    <div class="cat-header">
+      <span>&#9998; POST REPLY TO THREAD</span>
+      <button class="mini-tool-btn" onclick="closeModal('reply-modal')">X</button>
+    </div>
+    <div class="popup-body">
+      <label>PlayStation.com Handle
+        <input id="qr-user" value="PlayStation_Member" />
+      </label>
+      <label>Member Rank
+        <select id="qr-rank">
+          <option value="#687DBB|Senior Member">Steel Blue — Senior Member</option>
+          <option value="#A5A663|G.A.P. Member">Olive Gold — G.A.P. Member</option>
+          <option value="#52A347|MVP">MVP Green — PlayStation MVP</option>
+          <option value="#E03131|Veteran Member">Crimson — Veteran Member</option>
+          <option value="#C97A3D|Spec Op">Orange — Spec Op</option>
+          <option value="#9B59B6|PlayStation.com Moderator">Purple — Moderator</option>
+        </select>
+      </label>
+      <label>Message
+        <textarea id="qr-body" rows="4" placeholder="Write a reply..."></textarea>
+      </label>
+      <label>Signature (Optional)
+        <input id="qr-sig" placeholder="Optional forum signature" />
+      </label>
+      <div style="display:flex;justify-content:flex-end;gap:6px;margin-top:12px;">
+        <button class="dock-btn" onclick="closeModal('reply-modal')">Cancel</button>
+        <button class="dock-btn active" onclick="submitQuickReply()">Submit Reply</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CLEAN AMBIENT AUDIO & VIEW BAR -->
+<div id="audio-bar">
+  <div class="bar-group">
+    <button class="dock-btn" id="btn-bgm" onclick="toggleBGM()">&#9835; Music: OFF (B)</button>
+    <select class="bgm-select" id="bgm-mood" onchange="changeBGMMood(this.value)">
+      <option value="midnight">Midnight Pause (Overmono Vibe)</option>
+      <option value="ps2fog">2004 PS2 Memory Fog</option>
+      <option value="ps3xmb">2006 PS3 XMB Drift</option>
+    </select>
+    <input class="bgm-vol" id="bgm-vol" type="range" min="0" max="100" value="35" title="Music Volume" oninput="setBGMVolume(this.value)" />
+    <button class="dock-btn" onclick="document.getElementById('bgm-file-import').click()" title="Load a local MP3/WAV/OGG track">+ Track</button>
+    <input id="bgm-file-import" type="file" accept="audio/*" style="display:none" onchange="loadCustomBGM(event)" />
+  </div>
+  <div class="bar-group">
+    <button class="dock-btn active" id="btn-sfx" onclick="toggleSFX()">UI Clicks: ON (M)</button>
+    <button class="dock-btn" id="btn-crt" onclick="toggleCRT()">CRT: OFF (R)</button>
+    <button class="dock-btn" onclick="toggleBar()">Hide Bar (H)</button>
+  </div>
+</div>
+
+<button id="unhide-pill" onclick="toggleBar()">Show Audio Bar (H)</button>
+
+<script src="archive_data.js"></script>
+<script src="archive_images.js"></script>
+<script>
+// ==================== UI CLICKS & AMBIENT MUSIC ENGINE ====================
+let sfxEnabled = true;
+let audioCtx = null;
+
+function playClick(freq = 540, dur = 0.04, type = "triangle", vol = 0.045) {
+  if (!sfxEnabled) return;
+  try {
+    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    if (audioCtx.state === "suspended") audioCtx.resume();
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.type = type;
+    osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+    gain.gain.setValueAtTime(vol, audioCtx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + dur);
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+    osc.start();
+    osc.stop(audioCtx.currentTime + dur);
+  } catch (e) {}
+}
+
+let bgmPlaying = false;
+let bgmMood = "midnight";
+let bgmVolume = 0.35;
+let bgmMasterGain = null;
+let bgmFilter = null;
+let bgmDelayL = null;
+let bgmDelayR = null;
+let bgmTimers = [];
+let bgmActiveVoices = [];
+let bgmChordStep = 0;
+let customAudioEl = null;
+let customAudioUrl = null;
+
+const AMBIENT_PRESETS = {
+  midnight: {
+    chordMs: 7600,
+    baseCutoff: 820,
+    chords: [
+      { bass: 87.31, pad: [174.61, 207.65, 261.63, 311.13, 392.00], bells: [523.25, 622.25, 783.99, 932.33] },
+      { bass: 69.30, pad: [138.59, 174.61, 207.65, 261.63, 311.13], bells: [466.16, 523.25, 622.25, 783.99] },
+      { bass: 103.83, pad: [155.56, 207.65, 261.63, 311.13, 392.00], bells: [523.25, 622.25, 830.61, 932.33] },
+      { bass: 77.78, pad: [155.56, 196.00, 233.08, 261.63, 349.23], bells: [466.16, 587.33, 698.46, 783.99] }
+    ]
+  },
+  ps2fog: {
+    chordMs: 9800,
+    baseCutoff: 700,
+    chords: [
+      { bass: 73.42, pad: [146.83, 220.00, 261.63, 329.63], bells: [440.00, 523.25, 659.25] },
+      { bass: 65.41, pad: [130.81, 196.00, 246.94, 293.66], bells: [392.00, 493.88, 587.33] },
+      { bass: 58.27, pad: [116.54, 174.61, 220.00, 261.63], bells: [349.23, 440.00, 523.25] },
+      { bass: 55.00, pad: [110.00, 164.81, 196.00, 261.63], bells: [329.63, 392.00, 523.25] }
+    ]
+  },
+  ps3xmb: {
+    chordMs: 8500,
+    baseCutoff: 1120,
+    chords: [
+      { bass: 98.00, pad: [196.00, 246.94, 293.66, 369.99], bells: [587.33, 739.99, 880.00, 987.77] },
+      { bass: 82.41, pad: [164.81, 246.94, 293.66, 369.99], bells: [493.88, 587.33, 739.99, 987.77] },
+      { bass: 65.41, pad: [130.81, 196.00, 246.94, 329.63], bells: [523.25, 659.25, 783.99, 987.77] },
+      { bass: 73.42, pad: [146.83, 220.00, 293.66, 369.99], bells: [587.33, 659.25, 739.99, 880.00] }
+    ]
+  }
+};
+
+function ensureBGMBus() {
+  if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+  if (audioCtx.state === "suspended") audioCtx.resume();
+  if (bgmMasterGain) return;
+
+  bgmMasterGain = audioCtx.createGain();
+  bgmMasterGain.gain.setValueAtTime(0.0001, audioCtx.currentTime);
+
+  bgmFilter = audioCtx.createBiquadFilter();
+  bgmFilter.type = "lowpass";
+  bgmFilter.frequency.setValueAtTime(820, audioCtx.currentTime);
+  bgmFilter.Q.setValueAtTime(1.1, audioCtx.currentTime);
+
+  bgmDelayL = audioCtx.createDelay(2.0);
+  bgmDelayR = audioCtx.createDelay(2.0);
+  bgmDelayL.delayTime.setValueAtTime(0.42, audioCtx.currentTime);
+  bgmDelayR.delayTime.setValueAtTime(0.63, audioCtx.currentTime);
+
+  const fbL = audioCtx.createGain(); fbL.gain.setValueAtTime(0.38, audioCtx.currentTime);
+  const fbR = audioCtx.createGain(); fbR.gain.setValueAtTime(0.36, audioCtx.currentTime);
+  const wetLP = audioCtx.createBiquadFilter(); wetLP.type = "lowpass"; wetLP.frequency.setValueAtTime(1900, audioCtx.currentTime);
+  const wetGain = audioCtx.createGain(); wetGain.gain.setValueAtTime(0.5, audioCtx.currentTime);
+
+  bgmFilter.connect(bgmMasterGain);
+  bgmFilter.connect(bgmDelayL);
+  bgmFilter.connect(bgmDelayR);
+  bgmDelayL.connect(fbL); fbL.connect(wetLP);
+  bgmDelayR.connect(fbR); fbR.connect(wetLP);
+  wetLP.connect(bgmDelayR);
+  wetLP.connect(wetGain);
+  wetGain.connect(bgmMasterGain);
+  bgmMasterGain.connect(audioCtx.destination);
+}
+
+function clearBGMTimers() {
+  bgmTimers.forEach(t => clearTimeout(t));
+  bgmTimers = [];
+}
+
+function stopActiveVoices(fadeSec = 0.35) {
+  if (!audioCtx) { bgmActiveVoices = []; return; }
+  const now = audioCtx.currentTime;
+  bgmActiveVoices.forEach(v => {
+    try {
+      v.gain.gain.cancelScheduledValues(now);
+      v.gain.gain.setTargetAtTime(0.0001, now, fadeSec / 3);
+      v.osc.stop(now + fadeSec + 0.08);
+    } catch (e) {}
+  });
+  bgmActiveVoices = [];
+}
+
+function registerVoice(osc, gain) {
+  const entry = { osc, gain };
+  bgmActiveVoices.push(entry);
+  osc.onended = () => {
+    const idx = bgmActiveVoices.indexOf(entry);
+    if (idx !== -1) bgmActiveVoices.splice(idx, 1);
+  };
+}
+
+function playAmbientChord() {
+  if (!bgmPlaying || bgmMood === "custom" || !audioCtx || !bgmFilter) return;
+  const preset = AMBIENT_PRESETS[bgmMood] || AMBIENT_PRESETS.midnight;
+  const chord = preset.chords[bgmChordStep % preset.chords.length];
+  bgmChordStep++;
+
+  const now = audioCtx.currentTime;
+  const dur = preset.chordMs / 1000;
+
+  bgmFilter.frequency.cancelScheduledValues(now);
+  bgmFilter.frequency.setTargetAtTime(preset.baseCutoff * 0.85, now, 1.4);
+  bgmFilter.frequency.setTargetAtTime(preset.baseCutoff * 1.4, now + dur * 0.45, 2.2);
+
+  const sub = audioCtx.createOscillator();
+  const subGain = audioCtx.createGain();
+  sub.type = "sine";
+  sub.frequency.setValueAtTime(chord.bass, now);
+  subGain.gain.setValueAtTime(0.0001, now);
+  subGain.gain.linearRampToValueAtTime(0.28, now + 1.5);
+  subGain.gain.setTargetAtTime(0.0001, now + dur - 1.5, 0.9);
+  sub.connect(subGain);
+  subGain.connect(bgmMasterGain);
+  registerVoice(sub, subGain);
+  sub.start(now);
+  sub.stop(now + dur + 1.8);
+
+  chord.pad.forEach((freq, idx) => {
+    [-7, 7].forEach((detuneCents, pairIdx) => {
+      const osc = audioCtx.createOscillator();
+      const g = audioCtx.createGain();
+      osc.type = pairIdx === 0 ? "sawtooth" : "triangle";
+      osc.frequency.setValueAtTime(freq, now);
+      osc.detune.setValueAtTime(detuneCents + (idx * 1.4 - 3), now);
+      const peak = (pairIdx === 0 ? 0.085 : 0.12) / Math.sqrt(chord.pad.length);
+      g.gain.setValueAtTime(0.0001, now);
+      g.gain.linearRampToValueAtTime(peak, now + 1.5 + idx * 0.12);
+      g.gain.setTargetAtTime(0.0001, now + dur - 1.4, 1.0);
+      osc.connect(g);
+      g.connect(bgmFilter);
+      registerVoice(osc, g);
+      osc.start(now);
+      osc.stop(now + dur + 2.2);
+    });
+  });
+
+  const dropCount = bgmMood === "midnight" ? 4 : 3;
+  for (let d = 0; d < dropCount; d++) {
+    const delayMs = 600 + d * Math.floor((preset.chordMs - 1400) / dropCount) + Math.floor(Math.random() * 450);
+    const tid = setTimeout(() => {
+      if (!bgmPlaying || bgmMood === "custom" || !audioCtx || !bgmFilter) return;
+      const nFreq = chord.bells[Math.floor(Math.random() * chord.bells.length)];
+      const t0 = audioCtx.currentTime;
+      const bell = audioCtx.createOscillator();
+      const bg = audioCtx.createGain();
+      bell.type = "triangle";
+      bell.frequency.setValueAtTime(nFreq, t0);
+      bg.gain.setValueAtTime(0.0001, t0);
+      bg.gain.linearRampToValueAtTime(0.08, t0 + 0.06);
+      bg.gain.exponentialRampToValueAtTime(0.0001, t0 + 2.8);
+      bell.connect(bg);
+      bg.connect(bgmFilter);
+      registerVoice(bell, bg);
+      bell.start(t0);
+      bell.stop(t0 + 3.0);
+    }, delayMs);
+    bgmTimers.push(tid);
+  }
+
+  bgmTimers.push(setTimeout(playAmbientChord, preset.chordMs - 900));
+}
+
+function updateBGMButtonUI() {
+  const btn = document.getElementById("btn-bgm");
+  if (!btn) return;
+  btn.textContent = bgmPlaying ? "♫ Music: ON (B)" : "♫ Music: OFF (B)";
+  btn.classList.toggle("active", bgmPlaying);
+}
+
+function startBGM() {
+  bgmPlaying = true;
+  updateBGMButtonUI();
+  clearBGMTimers();
+  stopActiveVoices(0.2);
+  if (bgmMood === "custom" && customAudioEl) {
+    customAudioEl.volume = bgmVolume;
+    customAudioEl.play().catch(() => {});
+    return;
+  }
+  ensureBGMBus();
+  const now = audioCtx.currentTime;
+  bgmMasterGain.gain.cancelScheduledValues(now);
+  bgmMasterGain.gain.setTargetAtTime(bgmVolume * 0.72, now, 0.45);
+  bgmChordStep = 0;
+  playAmbientChord();
+}
+
+function stopBGM() {
+  bgmPlaying = false;
+  clearBGMTimers();
+  stopActiveVoices(0.35);
+  updateBGMButtonUI();
+  if (customAudioEl) { try { customAudioEl.pause(); } catch (e) {} }
+  if (audioCtx && bgmMasterGain) {
+    const now = audioCtx.currentTime;
+    bgmMasterGain.gain.cancelScheduledValues(now);
+    bgmMasterGain.gain.setTargetAtTime(0.0001, now, 0.25);
+  }
+}
+
+function toggleBGM() {
+  if (bgmPlaying) {
+    stopBGM();
+    showToast("Ambient music paused");
+  } else {
+    startBGM();
+    const sel = document.getElementById("bgm-mood");
+    showToast(`Now playing: ${sel ? sel.options[sel.selectedIndex].text : bgmMood}`);
+  }
+}
+
+function setBGMVolume(val) {
+  bgmVolume = Math.max(0, Math.min(1, Number(val) / 100));
+  if (customAudioEl) customAudioEl.volume = bgmVolume;
+  if (bgmPlaying && bgmMood !== "custom" && audioCtx && bgmMasterGain) {
+    bgmMasterGain.gain.setTargetAtTime(bgmVolume * 0.72, audioCtx.currentTime, 0.12);
+  }
+}
+
+function changeBGMMood(mood) {
+  bgmMood = mood;
+  clearBGMTimers();
+  stopActiveVoices(0.35);
+  if (customAudioEl && mood !== "custom") { try { customAudioEl.pause(); } catch (e) {} }
+  if (bgmPlaying) {
+    if (mood === "custom" && customAudioEl) {
+      if (audioCtx && bgmMasterGain) bgmMasterGain.gain.setTargetAtTime(0.0001, audioCtx.currentTime, 0.2);
+      customAudioEl.volume = bgmVolume;
+      customAudioEl.play().catch(() => {});
+    } else {
+      ensureBGMBus();
+      bgmMasterGain.gain.setTargetAtTime(bgmVolume * 0.72, audioCtx.currentTime, 0.4);
+      bgmChordStep = 0;
+      bgmTimers.push(setTimeout(() => { if (bgmPlaying) playAmbientChord(); }, 220));
+    }
+    const sel = document.getElementById("bgm-mood");
+    if (sel) showToast(`Switched music: ${sel.options[sel.selectedIndex].text}`);
+  }
+}
+
+function loadCustomBGM(ev) {
+  const file = ev.target.files[0];
+  if (!file) return;
+  if (customAudioUrl) URL.revokeObjectURL(customAudioUrl);
+  customAudioUrl = URL.createObjectURL(file);
+  if (!customAudioEl) { customAudioEl = new Audio(); customAudioEl.loop = true; }
+  customAudioEl.src = customAudioUrl;
+  customAudioEl.volume = bgmVolume;
+  const sel = document.getElementById("bgm-mood");
+  if (sel) {
+    let opt = sel.querySelector('option[value="custom"]');
+    if (!opt) { opt = document.createElement("option"); opt.value = "custom"; sel.appendChild(opt); }
+    opt.textContent = "Custom: " + file.name.replace(/\.[^.]+$/, "").slice(0, 24);
+    sel.value = "custom";
+  }
+  bgmMood = "custom";
+  startBGM();
+  showToast(`Looping custom track: ${file.name}`);
+}
+
+// ==================== NATURAL FORUM CATEGORIES ====================
+const FORUM_CATEGORIES = [
+  {
+    name: "PlayStation Consoles & General",
+    boards: [
+      { id: "pslounge", title: "PlayStation Lounge", desc: "Want to talk about something PlayStation related, but don't know where to post it? Put it here!" },
+      { id: "ps3", title: "PLAYSTATION®3 General", desc: "Discuss PLAYSTATION 3 hardware, Blu-ray, Sixaxis, PSN, and next-gen PlayStation gaming." },
+      { id: "psx2", title: "PlayStation®2", desc: "Talk about PlayStation 2 games, hardware, Network Adaptor setup, and classic PS2 favorites." },
+      { id: "psxunderground", title: "PlayStation Underground", desc: "PlayStation Underground, Gamer Advisory Panel (G.A.P.), demo discs, and beta testing." }
+    ]
+  },
+  {
+    name: "PlayStation Game Series",
+    boards: [
+      { id: "mgs", title: "Metal Gear Solid Series", desc: "Metal Gear Solid, MGS2, MGS3: Subsistence, Metal Gear Online, and stealth discussion." }
+    ]
+  },
+  {
+    name: "Community & Tech",
+    boards: [
+      { id: "techcentral", title: "Tech Central", desc: "HDTVs, networking, PC hardware, audio/video hookups, and technical discussion." },
+      { id: "general", title: "General Discussion", desc: "Everything outside PlayStation — movies, music, sports, and community chat." },
+      { id: "offtopic", title: "Off-Topic", desc: "Random discussions, debates, polls, and everyday community hangout threads." }
+    ]
+  },
+  {
+    name: "Official PlayStation.com News & Help",
+    boards: [
+      { id: "announcements", title: "Forum Information & Help", desc: "Official Community News, Rules of Conduct, forum skin updates, and FAQs." },
+      { id: "siteannouncements", title: "PlayStation.com Site News", desc: "Official PlayStation.com announcements, game previews, and community highlights." }
+    ]
+  }
+];
+
+// ==================== LOAD PURE ARCHIVE DATA (NO EPISODE 1 OVERLAYS) ====================
+const THREADS = {};
+const INDEX_ONLY = [];
+const SEARCH_INDEX = {};
+const MEMBERS_MAP = {};
+const USER_AVATARS = {};
+const YEAR_COUNTS = {};
+let ARCHIVE_STATS = { fullThreads: 0, totalPosts: 0, indexTitles: 0, mediaImages: 0, members: 0, matchedAvatars: 0 };
+
+function escapeHtml(str) {
+  return String(str == null ? "" : str)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
+
+function resolveImg(src) {
+  if (!src) return "";
+  if (window.KRASH_ARCHIVE_IMAGES && window.KRASH_ARCHIVE_IMAGES[src]) return window.KRASH_ARCHIVE_IMAGES[src];
+  return src;
+}
+
+function formatBody(text) {
+  return escapeHtml(text).replace(/\r?\n/g, "<br/>");
+}
+
+function extractYear(dateStr) {
+  const m = String(dateStr || "").match(/\b(20\d{2})\b/);
+  return m ? m[1] : "";
+}
+
+function parseDateMs(dateStr) {
+  const s = String(dateStr || "").trim();
+  const m = s.match(/^(\d{2})-(\d{2})-(\d{4})/);
+  if (m) return new Date(`${m[3]}-${m[1]}-${m[2]}T00:00:00`).getTime() || 0;
+  const m2 = s.match(/^(\d{4})-(\d{2})-(\d{2})/);
+  if (m2) return new Date(`${m2[1]}-${m2[2]}-${m2[3]}T00:00:00`).getTime() || 0;
+  return 0;
+}
+
+function loadPureArchive() {
+  const data = window.KRASH_SCRAPED_ARCHIVE;
+  if (!data || !data.threads) return;
+
+  if (data.avatars) {
+    Object.keys(data.avatars).forEach(k => { USER_AVATARS[k.toLowerCase()] = data.avatars[k]; });
+  }
+
+  let postSum = 0;
+  let mediaSum = 0;
+
+  Object.keys(data.threads).forEach(tid => {
+    const t = data.threads[tid];
+    if (!t) return;
+    t.media = Array.isArray(t.media) ? t.media : (t.media ? [t.media] : []);
+    t.tags = Array.isArray(t.tags) ? t.tags : (t.tags ? [t.tags] : []);
+    t.year = extractYear(t.date);
+    t.dateMs = parseDateMs(t.date);
+    if (t.year) YEAR_COUNTS[t.year] = (YEAR_COUNTS[t.year] || 0) + 1;
+
+    THREADS[tid] = t;
+
+    const searchParts = [t.title || "", t.author || "", t.boardId || "", t.origId || t.id || "", t.date || ""];
+    Object.values(t.pages || {}).forEach(arr => {
+      (arr || []).forEach(p => {
+        postSum++;
+        searchParts.push(p.author || "", p.body || "", p.sig || "", p.quote ? (p.quote.text || "") : "");
+        const auth = String(p.author || "").trim();
+        if (auth && auth !== "ArchiveMember" && auth !== "ArchiveUser") {
+          const key = auth.toLowerCase();
+          const av = p.avatarUrl || USER_AVATARS[key] || "";
+          if (!MEMBERS_MAP[key]) {
+            MEMBERS_MAP[key] = {
+              name: auth,
+              color: p.color || "#A5A663",
+              rank: p.rank || "PlayStation Member",
+              forumPosts: p.posts || "—",
+              reg: p.reg || "—",
+              avatarUrl: av,
+              archivedPosts: 0,
+              boards: new Set()
+            };
+          } else if (av && !MEMBERS_MAP[key].avatarUrl) {
+            MEMBERS_MAP[key].avatarUrl = av;
+          }
+          MEMBERS_MAP[key].archivedPosts++;
+          MEMBERS_MAP[key].boards.add(t.boardId);
+        }
+      });
+    });
+    mediaSum += t.media.length;
+    SEARCH_INDEX[tid] = searchParts.join(" ").toLowerCase();
+  });
+
+  if (Array.isArray(data.indexOnly)) {
+    data.indexOnly.forEach(item => {
+      INDEX_ONLY.push({
+        id: String(item.id),
+        boardId: item.boardId,
+        title: item.title,
+        pages: item.pages || "1",
+        source: item.source || ""
+      });
+    });
+  }
+
+  ARCHIVE_STATS = {
+    fullThreads: Object.keys(THREADS).length,
+    totalPosts: postSum,
+    indexTitles: INDEX_ONLY.length,
+    mediaImages: mediaSum,
+    members: Object.keys(MEMBERS_MAP).length,
+    matchedAvatars: Object.keys(USER_AVATARS).length
+  };
+}
+
+loadPureArchive();
+
+// ==================== APP STATE ====================
+let currentView = "home"; // home | board | thread | members
+let currentBoardId = "all";
+let currentThreadId = Object.keys(THREADS)[0] || "";
+let currentPageNum = "1";
+let activeYearFilter = "";
+let activeBoardFilter = "full"; // full | all | media | index
+let activeSort = "replies"; // replies | newest | oldest | title
+let boardListPage = 1;
+let membersPage = 1;
+const PAGE_SIZE = 50;
+let searchDebounce = null;
+
+function setActiveNav(id) {
+  document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
+  const el = document.getElementById(id);
+  if (el) el.classList.add("active");
+}
+
+function boardDisplayName(boardId) {
+  for (const cat of FORUM_CATEGORIES) {
+    const b = cat.boards.find(x => x.id === boardId);
+    if (b) return b.title;
+  }
+  return boardId === "all" ? "All Forums" : boardId;
+}
+
+function goHome() {
+  playClick(520, 0.04);
+  currentView = "home";
+  activeYearFilter = "";
+  setActiveNav("nav-home");
+  document.getElementById("crumbs").innerHTML =
+    `<span onclick="goHome()">PlayStation.com Forums</span> &raquo; <span onclick="goHome()">All Categories</span>`;
+  renderHome();
+  window.scrollTo({ top: 0, behavior: "instant" });
+}
+
+function openBoard(boardId = "all", yearFilter = "", filterMode = null) {
+  playClick(600, 0.04);
+  currentView = "board";
+  currentBoardId = boardId || "all";
+  activeYearFilter = yearFilter || "";
+  if (filterMode) activeBoardFilter = filterMode;
+  boardListPage = 1;
+  setActiveNav("nav-board");
+  const label = activeYearFilter
+    ? `Year: ${escapeHtml(activeYearFilter)}`
+    : escapeHtml(boardDisplayName(currentBoardId));
+  document.getElementById("crumbs").innerHTML =
+    `<span onclick="goHome()">PlayStation.com Forums</span> &raquo; <span onclick="openBoard('${escapeHtml(currentBoardId)}','${escapeHtml(activeYearFilter)}')">${label}</span>`;
+  renderBoard();
+  window.scrollTo({ top: 0, behavior: "instant" });
+}
+
+function openActiveThread() {
+  if (currentThreadId && THREADS[currentThreadId]) {
+    openThread(currentThreadId, currentPageNum || "1");
+  } else {
+    const first = Object.values(THREADS).sort((a, b) => (b.replies || 0) - (a.replies || 0))[0];
+    if (first) openThread(first.id, Object.keys(first.pages)[0]);
+  }
+}
+
+function openThread(threadId, pageNum = "1") {
+  playClick(680, 0.04);
+  const t = THREADS[threadId];
+  if (!t) return;
+  currentView = "thread";
+  currentThreadId = threadId;
+  currentBoardId = t.boardId;
+  const pKeys = Object.keys(t.pages);
+  currentPageNum = t.pages[String(pageNum)] ? String(pageNum) : pKeys[0];
+  setActiveNav("nav-thread");
+  document.getElementById("crumbs").innerHTML =
+    `<span onclick="goHome()">PlayStation.com Forums</span> &raquo; ` +
+    `<span onclick="openBoard('${escapeHtml(t.boardId)}')">${escapeHtml(boardDisplayName(t.boardId))}</span> &raquo; ` +
+    `<span onclick="openThread('${escapeHtml(t.id)}','${escapeHtml(currentPageNum)}')">${escapeHtml(t.title.slice(0, 68))}</span>`;
+  renderThread();
+  window.scrollTo({ top: 0, behavior: "instant" });
+}
+
+function openMembers() {
+  playClick(580, 0.04);
+  currentView = "members";
+  membersPage = 1;
+  setActiveNav("nav-members");
+  document.getElementById("crumbs").innerHTML =
+    `<span onclick="goHome()">PlayStation.com Forums</span> &raquo; <span onclick="openMembers()">Community Members Directory</span>`;
+  renderMembers();
+  window.scrollTo({ top: 0, behavior: "instant" });
+}
+
+// ==================== RENDER FORUM DIRECTORY HOME ====================
+function renderHome() {
+  const ws = document.getElementById("workspace");
+
+  // Compute live per-board stats + latest thread naturally
+  const statsByBoard = {};
+  Object.values(THREADS).forEach(t => {
+    if (!statsByBoard[t.boardId]) statsByBoard[t.boardId] = { threads: 0, posts: 0, idx: 0, latest: null };
+    const st = statsByBoard[t.boardId];
+    st.threads++;
+    st.posts += (t.replies || 0);
+    if (!st.latest || (t.dateMs || 0) > (st.latest.dateMs || 0)) st.latest = t;
+  });
+  INDEX_ONLY.forEach(r => {
+    if (!statsByBoard[r.boardId]) statsByBoard[r.boardId] = { threads: 0, posts: 0, idx: 0, latest: null };
+    statsByBoard[r.boardId].idx++;
+  });
+
+  const catsHtml = FORUM_CATEGORIES.map(cat => {
+    const rows = cat.boards.map(b => {
+      const c = statsByBoard[b.id] || { threads: 0, posts: 0, idx: 0, latest: null };
+      const lat = c.latest;
+      const latestHtml = lat ? `
+        <div class="board-latest" onclick="event.stopPropagation();openThread('${escapeHtml(lat.id)}','1')" title="Jump to thread">
+          <div class="board-latest-title">${escapeHtml(lat.title)}</div>
+          <div class="board-latest-meta">by ${escapeHtml(lat.author)} &bull; ${escapeHtml(lat.date || 'Archived')}</div>
+        </div>
+      ` : `<div class="board-latest"><div class="board-latest-meta">No threads loaded yet</div></div>`;
+
+      return `
+        <div class="board-row" onclick="openBoard('${b.id}','','full')">
+          <div class="board-ico">${c.threads}</div>
+          <div>
+            <div class="board-name">${escapeHtml(b.title)}${c.idx > 0 ? `<span class="count-pill">+${c.idx} index</span>` : ''}</div>
+            <div class="board-desc">${escapeHtml(b.desc)}</div>
+          </div>
+          <div class="board-posts">${c.posts.toLocaleString()}<small>posts</small></div>
+          ${latestHtml}
+        </div>
+      `;
+    }).join("");
+
+    return `
+      <div class="cat-block">
+        <div class="cat-header">
+          <span>${escapeHtml(cat.name)}</span>
+          <span style="color:var(--text-muted);font-size:10px;">${cat.boards.length} board${cat.boards.length===1?'':'s'}</span>
+        </div>
+        <div class="cat-col-bar">
+          <div>Msgs</div><div>Board</div><div style="text-align:right;">Posts</div><div>Latest Archived Thread</div>
+        </div>
+        ${rows}
+      </div>
+    `;
+  }).join("");
+
+  const years = Object.keys(YEAR_COUNTS).sort();
+  const yearsHtml = years.map(y =>
+    `<span class="year-chip" onclick="openBoard('all','${y}','full')">${y} (${YEAR_COUNTS[y]})</span>`
+  ).join("");
+
+  // Dynamic top posters from the actual community archive
+  const topMembers = Object.values(MEMBERS_MAP)
+    .sort((a, b) => b.archivedPosts - a.archivedPosts)
+    .slice(0, 18);
+  const membersHtml = topMembers.map(m =>
+    `<span class="online-user" style="color:${m.color}" onclick="openUserProfile('${escapeHtml(m.name)}')">${escapeHtml(m.name)}</span>`
+  ).join(" ");
+
+  ws.innerHTML = `
+    <div class="home-grid">
+      <div>${catsHtml}</div>
+      <div>
+        <div class="side-box">
+          <div class="side-head">Community Archive Stats</div>
+          <div class="side-body">
+            <div class="stat-grid">
+              <div class="stat-tile"><div class="stat-num">${ARCHIVE_STATS.fullThreads.toLocaleString()}</div><div class="stat-lbl">Readable Threads</div></div>
+              <div class="stat-tile"><div class="stat-num">${ARCHIVE_STATS.totalPosts.toLocaleString()}</div><div class="stat-lbl">Archived Posts</div></div>
+              <div class="stat-tile"><div class="stat-num">${ARCHIVE_STATS.indexTitles.toLocaleString()}</div><div class="stat-lbl">Index Titles</div></div>
+              <div class="stat-tile"><div class="stat-num">${ARCHIVE_STATS.members.toLocaleString()}</div><div class="stat-lbl">Members</div></div>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:5px;">
+              <button class="dock-btn active" style="width:100%;" onclick="openBoard('all','','full')">Browse All Readable Threads</button>
+              <button class="dock-btn" style="width:100%;" onclick="openBoard('all','','media')">Threads With Archived Images (${ARCHIVE_STATS.mediaImages})</button>
+              <button class="dock-btn" style="width:100%;" onclick="openBoard('all','','all')">All Threads + Index Archive</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="side-box">
+          <div class="side-head">Browse by Year</div>
+          <div class="side-body">
+            <div class="year-pills">${yearsHtml || '<span style="color:var(--text-muted);">No dates indexed</span>'}</div>
+          </div>
+        </div>
+
+        <div class="side-box">
+          <div class="side-head">Active Community Members</div>
+          <div class="side-body">
+            <div style="color:var(--text-muted);font-size:9.5px;margin-bottom:5px;">TOP ARCHIVED POSTERS (CLICK FOR PROFILE):</div>
+            <div class="online-users-list">${membersHtml}</div>
+            <div style="margin-top:8px;">
+              <span style="color:var(--accent-bright);cursor:pointer;font-size:10px;font-weight:bold;" onclick="openMembers()">View All ${ARCHIVE_STATS.members.toLocaleString()} Members &raquo;</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+// ==================== RENDER BOARD THREAD LISTING ====================
+function setBoardFilter(mode) { activeBoardFilter = mode; boardListPage = 1; renderBoard(); }
+function setBoardSort(val) { activeSort = val; boardListPage = 1; renderBoard(); }
+function setBoardPage(pg) { boardListPage = Math.max(1, pg); renderBoard(); window.scrollTo({ top: 0, behavior: "instant" }); }
+
+function renderBoard() {
+  const ws = document.getElementById("workspace");
+  const q = (document.getElementById("global-search").value || "").trim().toLowerCase();
+
+  let fullList = Object.values(THREADS).filter(t => {
+    if (activeYearFilter && t.year !== activeYearFilter) return false;
+    if (currentBoardId !== "all" && !q && t.boardId !== currentBoardId) return false;
+    if (activeBoardFilter === "media" && (!t.media || t.media.length === 0)) return false;
+    if (q && !(SEARCH_INDEX[t.id] || "").includes(q)) return false;
+    return true;
+  });
+
+  fullList.sort((a, b) => {
+    if (activeSort === "newest") return (b.dateMs || 0) - (a.dateMs || 0);
+    if (activeSort === "oldest") return (a.dateMs || 9999999999999) - (b.dateMs || 9999999999999);
+    if (activeSort === "title") return (a.title || "").localeCompare(b.title || "");
+    // default natural activity: replies desc, then newest
+    const rDiff = (b.replies || 0) - (a.replies || 0);
+    return rDiff !== 0 ? rDiff : (b.dateMs || 0) - (a.dateMs || 0);
+  });
+
+  let idxList = [];
+  if (!activeYearFilter && (activeBoardFilter === "all" || activeBoardFilter === "index" || (q && activeBoardFilter !== "media"))) {
+    idxList = INDEX_ONLY.filter(r => {
+      if (currentBoardId !== "all" && !q && r.boardId !== currentBoardId) return false;
+      if (q && !(r.title || "").toLowerCase().includes(q) && !String(r.id).includes(q)) return false;
+      return true;
+    });
+  }
+
+  let combined = [];
+  if (activeBoardFilter === "index") {
+    combined = idxList.map(r => ({ kind: "index", item: r }));
+  } else if (activeBoardFilter === "all" || (q && activeBoardFilter === "full")) {
+    combined = [...fullList.map(t => ({ kind: "full", item: t })), ...idxList.map(r => ({ kind: "index", item: r }))];
+  } else {
+    combined = fullList.map(t => ({ kind: "full", item: t }));
+  }
+
+  const total = combined.length;
+  const totalPages = Math.max(1, Math.ceil(total / PAGE_SIZE));
+  if (boardListPage > totalPages) boardListPage = totalPages;
+  const start = (boardListPage - 1) * PAGE_SIZE;
+  const slice = combined.slice(start, start + PAGE_SIZE);
+
+  const rowsHtml = slice.map(entry => {
+    if (entry.kind === "full") {
+      const t = entry.item;
+      const pKeys = Object.keys(t.pages);
+      const pgPills = pKeys.length > 1
+        ? `<span class="pg-mini">[ ${pKeys.slice(0, 6).map(p => `<span onclick="event.stopPropagation();openThread('${escapeHtml(t.id)}','${escapeHtml(p)}')">${escapeHtml(p)}</span>`).join("")} ]</span>`
+        : "";
+      const imgBadge = (t.media && t.media.length > 0) ? `<span class="media-badge">${t.media.length} IMG</span>` : "";
+      const bTag = currentBoardId === "all" ? `<span style="font-family:var(--font-mono);font-size:9px;color:var(--text-muted);margin-right:5px;">[${escapeHtml(t.boardId)}]</span>` : "";
+      return `
+        <tr class="t-row" onclick="openThread('${escapeHtml(t.id)}','${escapeHtml(pKeys[0])}')">
+          <td style="font-family:var(--font-mono);color:var(--text-muted);font-size:10px;">#${escapeHtml(t.origId || t.id)}</td>
+          <td>${bTag}<span class="t-link">${escapeHtml(t.title)}</span>${pgPills}${imgBadge}</td>
+          <td style="text-align:center;font-family:var(--font-mono);">${t.replies}</td>
+          <td style="color:${t.authorColor || '#A5A663'};font-weight:bold;" onclick="event.stopPropagation();openUserProfile('${escapeHtml(t.author)}')">${escapeHtml(t.author)}</td>
+          <td style="font-family:var(--font-mono);font-size:10.5px;color:var(--text-muted);">${escapeHtml(t.date || '—')}</td>
+        </tr>
+      `;
+    } else {
+      const r = entry.item;
+      const bTag = currentBoardId === "all" ? `<span style="font-family:var(--font-mono);font-size:9px;color:var(--text-muted);margin-right:5px;">[${escapeHtml(r.boardId)}]</span>` : "";
+      return `
+        <tr class="t-row" style="opacity:0.74;" onclick="showToast('Archived board index title only (#${escapeHtml(r.id)} on ${escapeHtml(r.boardId)}) — replies were not captured by Wayback.')">
+          <td style="font-family:var(--font-mono);color:var(--text-muted);font-size:10px;">#${escapeHtml(r.id)}</td>
+          <td>${bTag}<span class="t-link" style="color:var(--text-primary);font-weight:normal;">${escapeHtml(r.title)}</span> <span class="count-pill">INDEX ONLY</span></td>
+          <td style="text-align:center;font-family:var(--font-mono);color:var(--text-muted);">—</td>
+          <td style="color:var(--text-muted);font-size:10px;">Archived Index</td>
+          <td style="font-family:var(--font-mono);font-size:10px;color:var(--text-muted);">—</td>
+        </tr>
+      `;
+    }
+  }).join("");
+
+  const pagerHtml = total > PAGE_SIZE ? `
+    <div class="pager-bar">
+      <div>Showing <b>${start + 1}–${Math.min(start + PAGE_SIZE, total)}</b> of <b>${total.toLocaleString()}</b> threads (Page ${boardListPage} of ${totalPages})</div>
+      <div style="display:flex;gap:4px;">
+        <button class="mini-tool-btn" ${boardListPage<=1?'disabled style="opacity:0.4;"':''} onclick="setBoardPage(1)">&laquo; First</button>
+        <button class="mini-tool-btn" ${boardListPage<=1?'disabled style="opacity:0.4;"':''} onclick="setBoardPage(${boardListPage-1})">&lsaquo; Prev</button>
+        <button class="mini-tool-btn" ${boardListPage>=totalPages?'disabled style="opacity:0.4;"':''} onclick="setBoardPage(${boardListPage+1})">Next &rsaquo;</button>
+        <button class="mini-tool-btn" ${boardListPage>=totalPages?'disabled style="opacity:0.4;"':''} onclick="setBoardPage(${totalPages})">Last &raquo;</button>
+      </div>
+    </div>
+  ` : "";
+
+  ws.innerHTML = `
+    <div class="board-toolbar">
+      <div>
+        <strong>${escapeHtml(boardDisplayName(currentBoardId))}</strong>
+        ${activeYearFilter ? ` &bull; Year ${escapeHtml(activeYearFilter)}` : ''}
+        &bull; ${fullList.length.toLocaleString()} readable threads${idxList.length ? ` • ${idxList.length.toLocaleString()} index titles` : ''}
+        ${q ? ` • search: "${escapeHtml(q)}"` : ''}
+      </div>
+      <div style="display:flex;gap:6px;">
+        ${activeYearFilter ? `<button class="mini-tool-btn" onclick="openBoard('${escapeHtml(currentBoardId)}','','${activeBoardFilter}')">Clear Year</button>` : ''}
+        <button class="mini-tool-btn" onclick="openBoard('all','','${activeBoardFilter}')">All Forums</button>
+        <button class="mini-tool-btn" onclick="goHome()">&laquo; Forum Home</button>
+      </div>
+    </div>
+    <div class="board-filter-bar">
+      <div class="filter-pills">
+        <button class="filter-pill ${activeBoardFilter==='full'?'active':''}" onclick="setBoardFilter('full')">Readable Threads</button>
+        <button class="filter-pill ${activeBoardFilter==='all'?'active':''}" onclick="setBoardFilter('all')">Threads + Index Titles</button>
+        <button class="filter-pill ${activeBoardFilter==='media'?'active':''}" onclick="setBoardFilter('media')">With Images</button>
+        <button class="filter-pill ${activeBoardFilter==='index'?'active':''}" onclick="setBoardFilter('index')">Index Titles Only</button>
+      </div>
+      <div>
+        Sort:
+        <select class="sort-select" onchange="setBoardSort(this.value)">
+          <option value="replies" ${activeSort==='replies'?'selected':''}>Most Replies</option>
+          <option value="newest" ${activeSort==='newest'?'selected':''}>Newest First</option>
+          <option value="oldest" ${activeSort==='oldest'?'selected':''}>Oldest First</option>
+          <option value="title" ${activeSort==='title'?'selected':''}>Subject A–Z</option>
+        </select>
+      </div>
+    </div>
+    <table class="thread-table">
+      <thead>
+        <tr>
+          <th style="width:76px;">ID</th>
+          <th>Subject</th>
+          <th style="width:68px;text-align:center;">Posts</th>
+          <th style="width:150px;">Author</th>
+          <th style="width:105px;">Date</th>
+        </tr>
+      </thead>
+      <tbody>
+        ${rowsHtml || '<tr><td colspan="5" style="text-align:center;padding:24px;color:var(--text-muted);">No matching threads in this view.</td></tr>'}
+      </tbody>
+    </table>
+    ${pagerHtml}
+  `;
+}
+
+// ==================== RENDER AUTHENTIC THREAD READER ====================
+function buildPostHtml(p, idx) {
+  const safeAuthor = escapeHtml(p.author || "PlayStation_Member");
+  const safeSubj = escapeHtml(p.subject || "");
+  const safeRank = escapeHtml(p.rank || "PlayStation Member");
+  const safePosts = escapeHtml(p.posts || "—");
+  const safeReg = escapeHtml(p.reg || "—");
+  const safeDate = escapeHtml(p.date || "—");
+  const safeMsgNum = escapeHtml(p.msgNum || "");
+  const safeViews = escapeHtml(p.views || "—");
+  const quoteHtml = p.quote ? `
+    <div class="post-quote-block">
+      <div class="q-who">${escapeHtml(p.quote.who || "Quote:")}</div>
+      <div>${formatBody(p.quote.text || "")}</div>
+    </div>
+  ` : "";
+  const sigImgsArr = Array.isArray(p.sigImgs) ? p.sigImgs : (p.sigImgs ? [p.sigImgs] : []);
+  const sigBannersHtml = sigImgsArr.length > 0
+    ? `<div class="sig-banners">${sigImgsArr.map(s => `<img class="sig-banner-img" src="${escapeHtml(resolveImg(s))}" loading="lazy" alt="Signature banner" onclick="openMediaModal('${escapeHtml(s)}')" />`).join("")}</div>`
+    : "";
+  const sigHtml = (p.sig || sigBannersHtml) ? `<div class="post-sig">${sigBannersHtml}${p.sig ? escapeHtml(p.sig) : ""}</div>` : "";
+  const avUrl = p.avatarUrl || USER_AVATARS[String(p.author || "").toLowerCase()] || "";
+  const avatarInner = avUrl
+    ? `<img class="avatar-img" src="${escapeHtml(resolveImg(avUrl))}" loading="lazy" alt="${safeAuthor}" />`
+    : escapeHtml((p.author || "PS").slice(0, 8).toUpperCase());
+
+  return `
+    <div class="forum-post">
+      <div class="post-topbar">
+        <div class="post-subject-txt">${safeSubj}</div>
+        <div class="post-top-tools">
+          <button class="mini-tool-btn" onclick="openQuickReply(${idx})">Quote / Reply</button>
+          <button class="mini-tool-btn" onclick="openModNoticeIdx(${idx})">Options &#9662;</button>
+        </div>
+      </div>
+      <div class="post-split">
+        <div class="post-left">
+          <div>
+            <div class="user-handle" style="color:${p.color || '#A5A663'};" onclick="openUserProfileIdx(${idx})">${safeAuthor}</div>
+            <div class="user-rank-meta">
+              ${safeRank}<br/>
+              Posts: ${safePosts}<br/>
+              Registered: ${safeReg}
+            </div>
+            <div class="avatar-frame">${avatarInner}</div>
+            <div class="msg-stats">
+              Message <b>${safeMsgNum}</b><br/>
+              Viewed ${safeViews} times
+            </div>
+          </div>
+          <div class="post-date-left">${safeDate}</div>
+        </div>
+        <div class="post-right">
+          <div>
+            ${quoteHtml}
+            <div class="post-content">${formatBody(p.body || "")}</div>
+            ${sigHtml}
+          </div>
+          <div class="post-bottom-row">
+            <span class="receipt-mini">${escapeHtml(p.receipt || 'boardsus.playstation.com')}</span>
+            <span class="report-link" onclick="openModNoticeIdx(${idx})">Report Abuse to a Moderator</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+function renderThread() {
+  const ws = document.getElementById("workspace");
+  const t = THREADS[currentThreadId];
+  const posts = t.pages[currentPageNum] || [];
+  const pKeys = Object.keys(t.pages);
+
+  const pageBtns = pKeys.map(k =>
+    `<button class="page-btn ${k === currentPageNum ? 'active' : ''}" onclick="openThread('${escapeHtml(t.id)}','${escapeHtml(k)}')">Page ${escapeHtml(k)}</button>`
+  ).join("");
+
+  const sameBoardIds = Object.keys(THREADS).filter(id => THREADS[id].boardId === t.boardId);
+  const threadIds = sameBoardIds.length > 1 ? sameBoardIds : Object.keys(THREADS);
+  const tIdx = Math.max(0, threadIds.indexOf(t.id));
+  const prevId = threadIds[(tIdx - 1 + threadIds.length) % threadIds.length];
+  const nextId = threadIds[(tIdx + 1) % threadIds.length];
+
+  const snap = (t.snapshots && t.snapshots[currentPageNum]) || (t.snapshots && Object.values(t.snapshots)[0]) || null;
+  const snapLinks = snap ? `
+    
+    ${snap.wayback ? `<a class="mini-tool-btn" href="${escapeHtml(snap.wayback)}" target="_blank">Wayback Archive</a>` : ''}
+  ` : "";
+
+  const mediaHtml = (t.media && t.media.length > 0) ? `
+    <div class="media-strip">
+      <div class="media-strip-title">Archived Thread Images (${t.media.length} — click to enlarge)</div>
+      <div class="media-thumbs">
+        ${t.media.map(src => `<img class="media-thumb" src="${escapeHtml(resolveImg(src))}" loading="lazy" alt="Archived forum image" onclick="openMediaModal('${escapeHtml(src)}')" />`).join("")}
+      </div>
+    </div>
+  ` : "";
+
+  ws.innerHTML = `
+    <div class="thread-action-bar">
+      <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
+        <button class="mini-tool-btn" style="background:var(--accent);color:#fff;border-color:var(--accent-bright);" onclick="openQuickReply()">&#9998; Reply</button>
+        <button class="mini-tool-btn" onclick="openBoard('${escapeHtml(t.boardId)}')">&#128203; ${escapeHtml(boardDisplayName(t.boardId))}</button>
+        ${snapLinks}
+      </div>
+      <div style="display:flex;gap:6px;">
+        <button class="mini-tool-btn" onclick="openThread('${escapeHtml(prevId)}','1')">&laquo; Previous Topic</button>
+        <button class="mini-tool-btn" onclick="openThread('${escapeHtml(nextId)}','1')">Next Topic &raquo;</button>
+      </div>
+    </div>
+    <div class="jump-bar">
+      <div>Jump to Page: ${pageBtns} <span style="color:var(--text-muted);margin-left:6px;">(${t.replies} archived post${t.replies===1?'':'s'})</span></div>
+      <div style="color:var(--text-muted);">${escapeHtml(boardDisplayName(t.boardId))} &bull; Topic #${escapeHtml(t.origId || t.id)}</div>
+    </div>
+    ${mediaHtml}
+    <div>
+      ${posts.map((p, i) => buildPostHtml(p, i)).join("")}
+    </div>
+    <div class="jump-bar" style="margin-top:8px;">
+      <div>Page: ${pageBtns}</div>
+      <button class="mini-tool-btn" onclick="window.scrollTo({top:0,behavior:'smooth'})">&uarr; Back to Top</button>
+    </div>
+  `;
+}
+
+// ==================== RENDER MEMBERS DIRECTORY ====================
+function setMembersPage(pg) { membersPage = Math.max(1, pg); renderMembers(); window.scrollTo({ top: 0, behavior: "instant" }); }
+
+function renderMembers() {
+  const ws = document.getElementById("workspace");
+  const q = (document.getElementById("global-search").value || "").trim().toLowerCase();
+  let list = Object.values(MEMBERS_MAP).filter(m => !q || m.name.toLowerCase().includes(q) || m.rank.toLowerCase().includes(q));
+  list.sort((a, b) => b.archivedPosts - a.archivedPosts || a.name.localeCompare(b.name));
+
+  const total = list.length;
+  const totalPages = Math.max(1, Math.ceil(total / PAGE_SIZE));
+  if (membersPage > totalPages) membersPage = totalPages;
+  const start = (membersPage - 1) * PAGE_SIZE;
+  const slice = list.slice(start, start + PAGE_SIZE);
+
+  const rowsHtml = slice.map(m => `
+    <tr class="t-row" onclick="openUserProfile('${escapeHtml(m.name)}')">
+      <td style="color:${m.color};font-weight:bold;">${m.avatarUrl ? `<img class="member-mini-av" src="${escapeHtml(resolveImg(m.avatarUrl))}" loading="lazy" alt="" />` : ''}${escapeHtml(m.name)}</td>
+      <td>${escapeHtml(m.rank)}</td>
+      <td style="text-align:center;font-family:var(--font-mono);">${m.archivedPosts}</td>
+      <td style="text-align:center;font-family:var(--font-mono);color:var(--text-muted);">${escapeHtml(m.forumPosts)}</td>
+      <td style="font-family:var(--font-mono);font-size:10.5px;color:var(--text-muted);">${escapeHtml(m.reg)}</td>
+      <td style="font-family:var(--font-mono);font-size:10px;color:var(--text-muted);">${escapeHtml(Array.from(m.boards).join(", "))}</td>
+    </tr>
+  `).join("");
+
+  const pagerHtml = total > PAGE_SIZE ? `
+    <div class="pager-bar">
+      <div>Showing <b>${start + 1}–${Math.min(start + PAGE_SIZE, total)}</b> of <b>${total.toLocaleString()}</b> archived members (Page ${membersPage} of ${totalPages})</div>
+      <div style="display:flex;gap:4px;">
+        <button class="mini-tool-btn" ${membersPage<=1?'disabled style="opacity:0.4;"':''} onclick="setMembersPage(${membersPage-1})">&lsaquo; Prev</button>
+        <button class="mini-tool-btn" ${membersPage>=totalPages?'disabled style="opacity:0.4;"':''} onclick="setMembersPage(${membersPage+1})">Next &rsaquo;</button>
+      </div>
+    </div>
+  ` : "";
+
+  ws.innerHTML = `
+    <div class="board-toolbar">
+      <div><strong>PLAYSTATION.COM MEMBERS DIRECTORY</strong> &bull; ${total.toLocaleString()} unique archived posters${q ? ` matching "${escapeHtml(q)}"` : ''}</div>
+      <button class="mini-tool-btn" onclick="goHome()">&laquo; Forum Home</button>
+    </div>
+    <table class="thread-table">
+      <thead>
+        <tr>
+          <th>Username</th>
+          <th>Rank</th>
+          <th style="width:105px;text-align:center;">Archived Posts</th>
+          <th style="width:95px;text-align:center;">Forum Posts</th>
+          <th style="width:100px;">Registered</th>
+          <th>Boards Active In</th>
+        </tr>
+      </thead>
+      <tbody>${rowsHtml || '<tr><td colspan="6" style="text-align:center;padding:24px;color:var(--text-muted);">No matching members found.</td></tr>'}</tbody>
+    </table>
+    ${pagerHtml}
+  `;
+}
+
+// ==================== MODALS, PROFILES, REPLY, SEARCH ====================
+function closeModal(id) { document.getElementById(id).classList.remove("open"); }
+
+function openMediaModal(src) {
+  playClick(640, 0.04);
+  document.getElementById("media-inner").innerHTML = `
+    <div class="cat-header">
+      <span>ARCHIVED IMAGE // ${escapeHtml(src.split('/').pop())}</span>
+      <button class="mini-tool-btn" onclick="closeModal('media-modal')">Close (Esc)</button>
+    </div>
+    <div style="padding:18px;text-align:center;background:#080808;">
+      <img src="${escapeHtml(resolveImg(src))}" alt="Archived media" style="max-width:100%;max-height:72vh;border:1px solid var(--metallic-border);" />
+    </div>
+  `;
+  document.getElementById("media-modal").classList.add("open");
+}
+
+function openUserProfileIdx(idx) {
+  const t = THREADS[currentThreadId];
+  const p = (t && t.pages[currentPageNum] || [])[idx];
+  if (p) openUserProfile(p.author || "PlayStation_Member");
+}
+
+function openUserProfile(handle) {
+  playClick(580, 0.04);
+  const key = String(handle || "").toLowerCase();
+  const m = MEMBERS_MAP[key] || {
+    name: handle, color: "#A5A663", rank: "PlayStation.com Member",
+    forumPosts: "—", reg: "—", archivedPosts: 0, boards: new Set()
+  };
+  document.getElementById("profile-inner").innerHTML = `
+    <div class="cat-header">
+      <span>MEMBER PROFILE // ${escapeHtml(m.name)}</span>
+      <button class="mini-tool-btn" onclick="closeModal('profile-modal')">X</button>
+    </div>
+    <div class="popup-body">
+      <div style="display:flex;align-items:center;gap:12px;margin-bottom:10px;">
+        <div class="avatar-frame" style="margin:0;flex-shrink:0;">${m.avatarUrl ? `<img class="avatar-img" src="${escapeHtml(resolveImg(m.avatarUrl))}" alt="${escapeHtml(m.name)}" />` : escapeHtml(m.name.slice(0,8).toUpperCase())}</div>
+        <div>
+          <div style="font-size:16px;font-weight:bold;color:${m.color};">${escapeHtml(m.name)}</div>
+          <div style="font-family:var(--font-mono);font-size:11px;color:var(--text-muted);line-height:1.55;">
+            Rank: <span style="color:#fff;">${escapeHtml(m.rank)}</span><br/>
+            Total Forum Posts: <span style="color:var(--forum-gold);">${escapeHtml(m.forumPosts)}</span> &bull; Registered: <span style="color:#fff;">${escapeHtml(m.reg)}</span><br/>
+            Archived Posts Here: <span style="color:var(--accent-bright);">${m.archivedPosts}</span> &bull; Boards: <span style="color:#fff;">${escapeHtml(Array.from(m.boards).join(", ") || "—")}</span>
+          </div>
+        </div>
+      </div>
+      <button class="dock-btn active" style="width:100%;" onclick="closeModal('profile-modal');document.getElementById('global-search').value='${escapeHtml(m.name)}';openBoard('all','','full');">View All Threads With ${escapeHtml(m.name)}</button>
+    </div>
+  `;
+  document.getElementById("profile-modal").classList.add("open");
+}
+
+function openModNoticeIdx(idx) {
+  const t = THREADS[currentThreadId];
+  const p = (t && t.pages[currentPageNum] || [])[idx];
+  if (!p) return;
+  playClick(300, 0.07, "sawtooth", 0.05);
+  document.getElementById("mod-body").innerHTML = `
+    <div style="color:var(--forum-red);font-weight:bold;font-size:12.5px;margin-bottom:8px;">PLAYSTATION.COM COMMUNITY RULES OF CONDUCT</div>
+    <div>Topic: <b>${escapeHtml(p.subject || t.title)}</b><br/>Member: <b>${escapeHtml(p.author)}</b></div>
+    <div style="margin-top:10px;padding:9px;background:#090909;border:1px solid #373737;font-family:var(--font-mono);font-size:11px;color:var(--forum-gold);">
+      &ldquo;Please remember the PlayStation.com Rules of Conduct. Keep discussions respectful and on-topic.&rdquo;<br/>— PlayStation.com Moderating Team
+    </div>
+  `;
+  document.getElementById("mod-modal").classList.add("open");
+}
+
+let replyQuoteObj = null;
+function openQuickReply(quotePostIdx = null) {
+  playClick(600, 0.04);
+  replyQuoteObj = null;
+  if (quotePostIdx !== null && THREADS[currentThreadId]) {
+    const p = (THREADS[currentThreadId].pages[currentPageNum] || [])[quotePostIdx];
+    if (p) replyQuoteObj = { who: `${p.author} wrote:`, text: String(p.body || "").slice(0, 260) };
+  }
+  document.getElementById("qr-body").value = "";
+  document.getElementById("reply-modal").classList.add("open");
+}
+
+function submitQuickReply() {
+  const user = document.getElementById("qr-user").value.trim() || "PlayStation_Member";
+  const [color, rank] = document.getElementById("qr-rank").value.split("|");
+  const body = document.getElementById("qr-body").value.trim();
+  const sig = document.getElementById("qr-sig").value.trim();
+  if (!body) return;
+  if (!THREADS[currentThreadId]) openActiveThread();
+  const t = THREADS[currentThreadId];
+  const arr = t.pages[currentPageNum] || t.pages[Object.keys(t.pages)[0]];
+  const nowStr = new Date().toLocaleDateString("en-US", { month: "2-digit", day: "2-digit", year: "numeric" }).replace(/\//g, "-");
+  const newPost = {
+    msgNum: `${arr.length + 1} of ${arr.length + 1}`,
+    views: "—",
+    date: nowStr,
+    author: user,
+    color: color,
+    rank: rank,
+    posts: "1",
+    reg: nowStr,
+    subject: "Re: " + t.title,
+    body: body,
+    sig: sig,
+    receipt: "LOCAL SESSION POST • boardsus.playstation.com"
+  };
+  if (replyQuoteObj) newPost.quote = replyQuoteObj;
+  arr.push(newPost);
+  t.replies = (t.replies || 0) + 1;
+  closeModal("reply-modal");
+  openThread(currentThreadId, currentPageNum);
+  window.scrollTo({ top: document.body.scrollHeight, behavior: "smooth" });
+  showToast(`Posted reply as ${user}`);
+}
+
+function handleSearch() {
+  clearTimeout(searchDebounce);
+  searchDebounce = setTimeout(() => {
+    if (currentView === "members") {
+      membersPage = 1;
+      renderMembers();
+      return;
+    }
+    if (currentView !== "board") {
+      currentView = "board";
+      currentBoardId = "all";
+      activeYearFilter = "";
+      setActiveNav("nav-board");
+    }
+    boardListPage = 1;
+    renderBoard();
+  }, 140);
+}
+
+let toastTimer = null;
+function showToast(msg) {
+  const el = document.getElementById("toast");
+  el.textContent = msg;
+  el.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.remove("show"), 3600);
+}
+
+// ==================== SKIN & VIEW CONTROLS ====================
+function setEra(era) {
+  playClick(640, 0.04);
+  document.body.classList.remove("era-ps2", "era-psp");
+  if (era === "ps2") document.body.classList.add("era-ps2");
+  if (era === "psp") document.body.classList.add("era-psp");
+  document.querySelectorAll(".console-tab").forEach(b => b.classList.remove("active"));
+  document.getElementById("era-" + era).classList.add("active");
+  const stamp = document.getElementById("era-stamp");
+  if (era === "ps3") stamp.textContent = "PLAYSTATION®3 SKIN // BOARDSUS.PLAYSTATION.COM";
+  if (era === "ps2") stamp.textContent = "PLAYSTATION®2 STEEL SKIN // BOARDSUS.PLAYSTATION.COM";
+  if (era === "psp") stamp.textContent = "PSP® GOLD SKIN // BOARDSUS.PLAYSTATION.COM";
+}
+
+function toggleCRT() {
+  const on = document.body.classList.toggle("crt-on");
+  document.getElementById("btn-crt").textContent = on ? "CRT: ON (R)" : "CRT: OFF (R)";
+  document.getElementById("btn-crt").classList.toggle("active", on);
+}
+
+function toggleSFX() {
+  sfxEnabled = !sfxEnabled;
+  document.getElementById("btn-sfx").textContent = sfxEnabled ? "UI Clicks: ON (M)" : "UI Clicks: OFF (M)";
+  document.getElementById("btn-sfx").classList.toggle("active", sfxEnabled);
+}
+
+function toggleBar() {
+  const bar = document.getElementById("audio-bar");
+  const hidden = bar.classList.toggle("hidden");
+  document.getElementById("unhide-pill").style.display = hidden ? "block" : "none";
+}
+
+window.addEventListener("keydown", (e) => {
+  if (["INPUT", "TEXTAREA", "SELECT"].includes(document.activeElement.tagName)) return;
+  const k = e.key.toLowerCase();
+  if (k === "h") toggleBar();
+  if (k === "r") toggleCRT();
+  if (k === "m") toggleSFX();
+  if (k === "b") toggleBGM();
+  if (k === "escape") {
+    closeModal("media-modal");
+    closeModal("profile-modal");
+    closeModal("mod-modal");
+    closeModal("reply-modal");
+  }
+});
+
+// Init Forum Home
+goHome();
+</script>
+</body>
+</html>
