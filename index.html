@@ -66,24 +66,24 @@
     min-height: 100vh;
     display: flex;
     flex-direction: column;
-    align-items: center;
+    align-items: stretch;
     justify-content: flex-start;
-    padding: 8px 0 0;
+    padding: 0;
     overflow-x: hidden;
     user-select: text;
   }
 
   #forum-shell {
     position: relative;
-    width: min(98vw, 1380px);
-    min-height: calc(100vh - 64px);
+    width: 100%;
+    max-width: none;
+    min-height: 100vh;
     background: var(--pitch-black);
-    border: 1px solid var(--metallic-border);
-    box-shadow: 0 0 0 1px #0d0d0d, 0 24px 90px rgba(0, 0, 0, 0.95), 0 0 42px var(--accent-glow);
+    border: none;
+    box-shadow: none;
     display: flex;
     flex-direction: column;
     flex: 1 0 auto;
-    transition: box-shadow 0.3s ease;
   }
 
   /* Optional CRT Scanlines Overlay */
@@ -99,6 +99,73 @@
     background-size: 100% 3px, 100% 100%;
   }
   body.crt-on #crt-overlay { display: block; }
+
+  /* ================= SLIM RETRO CREDIT STRIP ================= */
+  .credit-strip {
+    background: linear-gradient(180deg, #161615 0%, #090909 100%);
+    border-bottom: 1px solid var(--metallic-border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 4px 16px;
+    gap: 10px;
+    flex-wrap: wrap;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    color: var(--text-muted);
+    letter-spacing: 0.03em;
+  }
+  .credit-strip-left, .credit-strip-right {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .credit-handle {
+    color: #fff;
+    font-weight: bold;
+    text-decoration: none;
+    letter-spacing: 0.05em;
+  }
+  .credit-handle:hover { color: var(--accent-bright); text-decoration: underline; }
+  .credit-sep { color: #444; user-select: none; }
+  .credit-link {
+    color: var(--text-primary);
+    text-decoration: none;
+    padding: 1px 6px;
+    border: 1px solid transparent;
+    transition: border-color 0.15s, color 0.15s, background 0.15s;
+  }
+  .credit-link:hover {
+    color: #fff;
+    border-color: var(--metallic-border);
+    background: rgba(255, 255, 255, 0.05);
+  }
+  .credit-link.support-pill {
+    color: #fff;
+    background: var(--accent-soft);
+    border: 1px solid var(--accent);
+    font-weight: bold;
+  }
+  .credit-link.support-pill:hover {
+    background: var(--accent);
+    border-color: var(--accent-bright);
+    color: #fff;
+  }
+  .about-mini-btn {
+    background: linear-gradient(180deg, #2d2d2b, #171716);
+    color: var(--text-primary);
+    border: 1px solid var(--metallic-border);
+    padding: 1px 8px;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    cursor: pointer;
+    letter-spacing: 0.04em;
+  }
+  .about-mini-btn:hover {
+    border-color: var(--accent-bright);
+    color: #fff;
+  }
 
   /* ================= AUTHENTIC HEADER CHROME ================= */
   .ps-top-bar {
@@ -261,7 +328,7 @@
   /* ================= MAIN FORUM WORKSPACE ================= */
   #workspace {
     flex: 1 1 auto;
-    padding: 14px 16px 26px;
+    padding: 10px 14px 26px;
     background:
       radial-gradient(circle at 50% 0%, rgba(199, 26, 28, 0.06) 0%, transparent 45%),
       var(--pitch-black);
@@ -276,7 +343,7 @@
   /* ================= FORUM DIRECTORY ================= */
   .home-grid {
     display: grid;
-    grid-template-columns: 1fr 270px;
+    grid-template-columns: 1fr 290px;
     gap: 14px;
     align-items: start;
   }
@@ -317,7 +384,7 @@
     background: linear-gradient(180deg, #dcdcd8 0%, #b4b4b0 100%);
     color: #111111;
     display: grid;
-    grid-template-columns: 42px 1fr 82px 210px;
+    grid-template-columns: 42px 1fr 86px 260px;
     font-size: 10px;
     font-weight: bold;
     padding: 3px 8px;
@@ -327,7 +394,7 @@
 
   .board-row {
     display: grid;
-    grid-template-columns: 42px 1fr 82px 210px;
+    grid-template-columns: 42px 1fr 86px 260px;
     align-items: center;
     padding: 8px 8px;
     gap: 8px;
@@ -1019,6 +1086,21 @@
 <div id="crt-overlay"></div>
 
 <div id="forum-shell">
+  <!-- SLIM RETRO CREDIT STRIP -->
+  <div class="credit-strip">
+    <div class="credit-strip-left">
+      <span>PRESERVED BY <a class="credit-handle" href="https://www.youtube.com/@KRASHPROJECT" target="_blank" rel="noopener">@KRASHPROJECT</a></span>
+      <span class="credit-sep">|</span>
+      <a class="credit-link" href="https://www.youtube.com/@KRASHPROJECT" target="_blank" rel="noopener">YouTube</a>
+      <a class="credit-link" href="https://www.youtube.com/@KRASHPROJECT/membership" target="_blank" rel="noopener">Memberships</a>
+      <a class="credit-link support-pill" href="https://ko-fi.com/krash32126" target="_blank" rel="noopener">&#9829; Support Hosting</a>
+    </div>
+    <div class="credit-strip-right">
+      <span style="color:#6f6f6b;">GAPFILES.COM</span>
+      <button class="about-mini-btn" onclick="openAboutModal()" title="About GAPFILES.COM &amp; the 60-day preservation scrape">About</button>
+    </div>
+  </div>
+
   <!-- AUTHENTIC PLAYSTATION HEADER -->
   <div class="ps-top-bar">
     <div class="brand-left">
@@ -1069,8 +1151,11 @@
       <div class="credit-links">
         Curated &amp; Archived by <strong style="color:#fff;">@KRASHPROJECT</strong> &bull;
         <a href="https://www.youtube.com/@KRASHPROJECT" target="_blank" rel="noopener">YouTube</a> &bull;
+        <a href="https://www.youtube.com/@KRASHPROJECT/membership" target="_blank" rel="noopener">Channel Membership</a> &bull;
+        <a href="https://ko-fi.com/krash32126" target="_blank" rel="noopener">Support Hosting (Ko-fi)</a> &bull;
         <a href="https://hwbot.org/user/krashproject" target="_blank" rel="noopener">HWBOT</a> &bull;
-        <a href="https://krash101.artstation.com" target="_blank" rel="noopener">ArtStation</a>
+        <a href="https://krash101.artstation.com" target="_blank" rel="noopener">ArtStation</a> &bull;
+        <a href="#" onclick="event.preventDefault();openAboutModal();">About</a>
       </div>
     </div>
     <div class="ps-footer-right">
@@ -1089,6 +1174,16 @@
 
 <div class="modal-bg" id="profile-modal" onclick="if(event.target===this) closeModal('profile-modal')">
   <div class="popup-box" id="profile-inner"></div>
+</div>
+
+<div class="modal-bg" id="about-modal" onclick="if(event.target===this) closeModal('about-modal')">
+  <div class="popup-box" style="max-width:560px;">
+    <div class="cat-header">
+      <span>ABOUT GAPFILES.COM // PLAYSTATION ARCHIVE PROJECT</span>
+      <button class="mini-tool-btn" onclick="closeModal('about-modal')">X</button>
+    </div>
+    <div class="popup-body" id="about-body"></div>
+  </div>
 </div>
 
 <div class="modal-bg" id="mod-modal" onclick="if(event.target===this) closeModal('mod-modal')">
@@ -1136,30 +1231,13 @@
 </div>
 
 <!-- CLEAN AMBIENT AUDIO & VIEW BAR -->
-<div id="yt-audio-host" style="display:none;position:fixed;bottom:52px;right:14px;width:244px;background:#0b0b0a;border:1px solid var(--accent);box-shadow:0 6px 24px rgba(0,0,0,0.85);z-index:60;">
-  <div style="display:flex;justify-content:space-between;align-items:center;padding:3px 7px;background:linear-gradient(180deg,#2a2a28,#171716);border-bottom:1px solid var(--metallic-border);font-family:var(--font-mono);font-size:9.5px;color:#e4e4e0;">
-    <span id="yt-now-label">PLAYSTATION OST</span>
-    <button class="mini-tool-btn" style="padding:0 5px;font-size:9px;" onclick="stopBGM()" title="Stop Music">✕</button>
-  </div>
-  <div style="width:242px;height:136px;background:#000;overflow:hidden;">
-    <div id="yt-audio-player"></div>
-  </div>
-</div>
 <div id="audio-bar">
   <div class="bar-group">
     <button class="dock-btn" id="btn-bgm" onclick="toggleBGM()">&#9835; Music: OFF (B)</button>
     <select class="bgm-select" id="bgm-mood" onchange="changeBGMMood(this.value)">
-      <optgroup label="Classic PlayStation OSTs (YouTube)">
-        <option value="yt:playlist">PS Nostalgia Radio (All 3 Loop)</option>
-        <option value="yt:mgo1">MGO1 — Lobby Menu Music</option>
-        <option value="yt:socom2">SOCOM II — Theme Song</option>
-        <option value="yt:lbp">LittleBigPlanet — The Gardens</option>
-      </optgroup>
-      <optgroup label="Copyright-Free Ambient Synth (OBS Safe)">
-        <option value="midnight" selected>Midnight Pause (Overmono Vibe)</option>
-        <option value="ps2fog">2004 PS2 Memory Fog</option>
-        <option value="ps3xmb">2006 PS3 XMB Drift</option>
-      </optgroup>
+      <option value="midnight" selected>Midnight Pause (Overmono Vibe)</option>
+      <option value="ps2fog">2004 PS2 Memory Fog</option>
+      <option value="ps3xmb">2006 PS3 XMB Drift</option>
     </select>
     <button class="dock-btn" id="btn-bgm-next" onclick="nextBGMTrack()" title="Next Track (N)">&#9197;</button>
     <input class="bgm-vol" id="bgm-vol" type="range" min="0" max="100" value="35" title="Music Volume" oninput="setBGMVolume(this.value)" />
@@ -1175,8 +1253,7 @@
 
 <button id="unhide-pill" onclick="toggleBar()">Show Audio Bar (H)</button>
 
-<script src="archive_data.js?v=20261225090552"></script>
-<script src="archive_images.js?v=20261225090552"></script>
+<script src="config.js?v=20261225095538"></script>
 <script>
 // ==================== UI CLICKS & AMBIENT MUSIC ENGINE ====================
 let sfxEnabled = true;
@@ -1308,7 +1385,7 @@ function registerVoice(osc, gain) {
 }
 
 function playAmbientChord() {
-  if (!bgmPlaying || bgmMood === "custom" || isYTMood(bgmMood) || !audioCtx || !bgmFilter) return;
+  if (!bgmPlaying || bgmMood === "custom" || !audioCtx || !bgmFilter) return;
   const preset = AMBIENT_PRESETS[bgmMood] || AMBIENT_PRESETS.midnight;
   const chord = preset.chords[bgmChordStep % preset.chords.length];
   bgmChordStep++;
@@ -1356,7 +1433,7 @@ function playAmbientChord() {
   for (let d = 0; d < dropCount; d++) {
     const delayMs = 600 + d * Math.floor((preset.chordMs - 1400) / dropCount) + Math.floor(Math.random() * 450);
     const tid = setTimeout(() => {
-      if (!bgmPlaying || bgmMood === "custom" || isYTMood(bgmMood) || !audioCtx || !bgmFilter) return;
+      if (!bgmPlaying || bgmMood === "custom" || !audioCtx || !bgmFilter) return;
       const nFreq = chord.bells[Math.floor(Math.random() * chord.bells.length)];
       const t0 = audioCtx.currentTime;
       const bell = audioCtx.createOscillator();
@@ -1378,142 +1455,7 @@ function playAmbientChord() {
   bgmTimers.push(setTimeout(playAmbientChord, preset.chordMs - 900));
 }
 
-const YT_TRACKS = {
-  "yt:mgo1":   { id: "rmCaeN1k9Mk", label: "MGO1 — Lobby Menu Music" },
-  "yt:socom2": { id: "9HJcjmCYMCM", label: "SOCOM II — Theme Song" },
-  "yt:lbp":    { id: "RVv8LOb96Mc", label: "LittleBigPlanet — The Gardens" }
-};
-const YT_PLAYLIST_KEYS = ["yt:mgo1", "yt:socom2", "yt:lbp"];
-const TRACK_CYCLE_ORDER = ["yt:mgo1", "yt:socom2", "yt:lbp", "midnight", "ps2fog", "ps3xmb"];
-let ytPlaylistIdx = 0;
-let ytPlayer = null;
-let ytApiReady = false;
-let ytApiLoading = false;
-let ytPendingVideoId = null;
-let ytConsecutiveErrors = 0;
-
-function isYTMood(mood) {
-  return mood === "yt:playlist" || Boolean(YT_TRACKS[mood]);
-}
-
-function getTargetYTVideo(mood) {
-  if (mood === "yt:playlist") return YT_TRACKS[YT_PLAYLIST_KEYS[ytPlaylistIdx % YT_PLAYLIST_KEYS.length]];
-  return YT_TRACKS[mood] || YT_TRACKS["yt:mgo1"];
-}
-
-function setYTDockVisible(show, label) {
-  const host = document.getElementById("yt-audio-host");
-  if (host) host.style.display = show ? "block" : "none";
-  const lbl = document.getElementById("yt-now-label");
-  if (lbl && label) lbl.textContent = label.slice(0, 30);
-}
-
-function ensureYouTubeAPI() {
-  if (ytApiReady || ytApiLoading) return;
-  ytApiLoading = true;
-  window.onYouTubeIframeAPIReady = () => {
-    ytApiReady = true;
-    if (ytPendingVideoId && bgmPlaying && isYTMood(bgmMood)) {
-      playYTVideo(ytPendingVideoId);
-    }
-  };
-  const tag = document.createElement("script");
-  tag.src = "https://www.youtube.com/iframe_api";
-  tag.async = true;
-  tag.onerror = () => {
-    ytApiLoading = false;
-    setYTDockVisible(false);
-    showToast("YouTube audio unavailable offline — switch to built-in synth or + Track");
-  };
-  document.head.appendChild(tag);
-}
-
-function playYTVideo(videoId) {
-  if (location.protocol === "file:") {
-    bgmPlaying = false;
-    updateBGMButtonUI();
-    setYTDockVisible(false);
-    showToast("YouTube blocks embeds from local file:// — open via GitHub Pages or drop MP3s with + Track");
-    return;
-  }
-  const activeTrack = getTargetYTVideo(bgmMood);
-  setYTDockVisible(true, activeTrack ? activeTrack.label : "PLAYSTATION OST");
-  ytPendingVideoId = videoId;
-  if (!ytApiReady || !window.YT || !window.YT.Player) {
-    ensureYouTubeAPI();
-    return;
-  }
-  const vol100 = Math.round(bgmVolume * 100);
-  if (ytPlayer && typeof ytPlayer.loadVideoById === "function") {
-    try {
-      ytPlayer.setVolume(vol100);
-      ytPlayer.loadVideoById(videoId);
-      ytPlayer.playVideo();
-      return;
-    } catch (e) {}
-  }
-  const pVars = { autoplay: 1, controls: 1, rel: 0, modestbranding: 1, playsinline: 1, iv_load_policy: 3, origin: location.origin };
-  ytPlayer = new window.YT.Player("yt-audio-player", {
-    height: "136",
-    width: "242",
-    videoId: videoId,
-    playerVars: pVars,
-    events: {
-      onReady: (ev) => {
-        try {
-          const ifr = ev.target.getIframe && ev.target.getIframe();
-          if (ifr) {
-            ifr.setAttribute("referrerpolicy", "strict-origin-when-cross-origin");
-            ifr.setAttribute("allow", "autoplay; encrypted-media; picture-in-picture");
-          }
-          ev.target.setVolume(Math.round(bgmVolume * 100));
-          if (bgmPlaying && isYTMood(bgmMood)) ev.target.playVideo();
-          else ev.target.pauseVideo();
-        } catch (e) {}
-      },
-      onStateChange: (ev) => {
-        if (!bgmPlaying || !isYTMood(bgmMood)) return;
-        if (ev.data === window.YT.PlayerState.PLAYING) {
-          ytConsecutiveErrors = 0;
-        } else if (ev.data === window.YT.PlayerState.ENDED) {
-          ytConsecutiveErrors = 0;
-          if (bgmMood === "yt:playlist") {
-            ytPlaylistIdx = (ytPlaylistIdx + 1) % YT_PLAYLIST_KEYS.length;
-            const nextT = getTargetYTVideo("yt:playlist");
-            playYTVideo(nextT.id);
-            showToast(`Now playing: ${nextT.label}`);
-          } else {
-            try { ev.target.seekTo(0); ev.target.playVideo(); } catch (e) {}
-          }
-        }
-      },
-      onError: (ev) => {
-        const track = getTargetYTVideo(bgmMood);
-        ytConsecutiveErrors++;
-        if (bgmMood === "yt:playlist" && ytConsecutiveErrors < YT_PLAYLIST_KEYS.length) {
-          ytPlaylistIdx = (ytPlaylistIdx + 1) % YT_PLAYLIST_KEYS.length;
-          const fallback = getTargetYTVideo("yt:playlist");
-          showToast(`Embed blocked (${ev.data}) on ${track.label} — trying ${fallback.label}`);
-          setTimeout(() => { if (bgmPlaying && bgmMood === "yt:playlist") playYTVideo(fallback.id); }, 400);
-        } else {
-          stopYT();
-          bgmPlaying = false;
-          updateBGMButtonUI();
-          showToast(`YouTube embed blocked (err ${ev.data}) — use built-in synth or load MP3s with + Track`);
-        }
-      }
-    }
-  });
-}
-
-function stopYT() {
-  ytPendingVideoId = null;
-  ytConsecutiveErrors = 0;
-  setYTDockVisible(false);
-  if (ytPlayer && typeof ytPlayer.pauseVideo === "function") {
-    try { ytPlayer.pauseVideo(); } catch (e) {}
-  }
-}
+const TRACK_CYCLE_ORDER = ["midnight", "ps2fog", "ps3xmb"];
 
 function updateBGMButtonUI() {
   const btn = document.getElementById("btn-bgm");
@@ -1527,14 +1469,6 @@ function startBGM() {
   updateBGMButtonUI();
   clearBGMTimers();
   stopActiveVoices(0.2);
-  if (isYTMood(bgmMood)) {
-    if (customAudioEl) { try { customAudioEl.pause(); } catch (e) {} }
-    if (audioCtx && bgmMasterGain) bgmMasterGain.gain.setTargetAtTime(0.0001, audioCtx.currentTime, 0.2);
-    const t = getTargetYTVideo(bgmMood);
-    playYTVideo(t.id);
-    return;
-  }
-  stopYT();
   if (bgmMood === "custom" && customAudioEl) {
     customAudioEl.volume = bgmVolume;
     customAudioEl.play().catch(() => {});
@@ -1552,7 +1486,6 @@ function stopBGM() {
   bgmPlaying = false;
   clearBGMTimers();
   stopActiveVoices(0.35);
-  stopYT();
   updateBGMButtonUI();
   if (customAudioEl) { try { customAudioEl.pause(); } catch (e) {} }
   if (audioCtx && bgmMasterGain) {
@@ -1568,23 +1501,15 @@ function toggleBGM() {
     showToast("Music paused");
   } else {
     startBGM();
-    if (bgmMood === "yt:playlist") {
-      const t = getTargetYTVideo("yt:playlist");
-      showToast(`Now playing: ${t.label} (Radio Loop)`);
-    } else {
-      const sel = document.getElementById("bgm-mood");
-      showToast(`Now playing: ${sel ? sel.options[sel.selectedIndex].text : bgmMood}`);
-    }
+    const sel = document.getElementById("bgm-mood");
+    showToast(`Now playing: ${sel ? sel.options[sel.selectedIndex].text : bgmMood}`);
   }
 }
 
 function setBGMVolume(val) {
   bgmVolume = Math.max(0, Math.min(1, Number(val) / 100));
   if (customAudioEl) customAudioEl.volume = bgmVolume;
-  if (ytPlayer && typeof ytPlayer.setVolume === "function") {
-    try { ytPlayer.setVolume(Math.round(bgmVolume * 100)); } catch (e) {}
-  }
-  if (bgmPlaying && !isYTMood(bgmMood) && bgmMood !== "custom" && audioCtx && bgmMasterGain) {
+  if (bgmPlaying && bgmMood !== "custom" && audioCtx && bgmMasterGain) {
     bgmMasterGain.gain.setTargetAtTime(bgmVolume * 0.72, audioCtx.currentTime, 0.12);
   }
 }
@@ -1594,14 +1519,8 @@ function changeBGMMood(mood) {
   clearBGMTimers();
   stopActiveVoices(0.35);
   if (customAudioEl && mood !== "custom") { try { customAudioEl.pause(); } catch (e) {} }
-  if (!isYTMood(mood)) stopYT();
   if (bgmPlaying) {
-    if (isYTMood(mood)) {
-      if (audioCtx && bgmMasterGain) bgmMasterGain.gain.setTargetAtTime(0.0001, audioCtx.currentTime, 0.2);
-      const t = getTargetYTVideo(mood);
-      playYTVideo(t.id);
-      showToast(`Switched music: ${t.label}${mood === "yt:playlist" ? " (Radio Loop)" : ""}`);
-    } else if (mood === "custom" && customAudioEl) {
+    if (mood === "custom" && customAudioEl) {
       if (audioCtx && bgmMasterGain) bgmMasterGain.gain.setTargetAtTime(0.0001, audioCtx.currentTime, 0.2);
       customAudioEl.volume = bgmVolume;
       customAudioEl.play().catch(() => {});
@@ -1615,25 +1534,10 @@ function changeBGMMood(mood) {
       const sel = document.getElementById("bgm-mood");
       if (sel) showToast(`Switched music: ${sel.options[sel.selectedIndex].text}`);
     }
-  } else if (isYTMood(mood)) {
-    // Auto-start when user explicitly picks one of the Classic PlayStation OSTs
-    startBGM();
-    const t = getTargetYTVideo(mood);
-    showToast(`Now playing: ${t.label}${mood === "yt:playlist" ? " (Radio Loop)" : ""}`);
   }
 }
 
 function nextBGMTrack() {
-  if (bgmMood === "yt:playlist") {
-    ytPlaylistIdx = (ytPlaylistIdx + 1) % YT_PLAYLIST_KEYS.length;
-    if (!bgmPlaying) startBGM();
-    else {
-      const t = getTargetYTVideo("yt:playlist");
-      playYTVideo(t.id);
-      showToast(`Now playing: ${t.label} (Radio Loop)`);
-    }
-    return;
-  }
   const curIdx = TRACK_CYCLE_ORDER.indexOf(bgmMood);
   const nextMood = TRACK_CYCLE_ORDER[(curIdx + 1) % TRACK_CYCLE_ORDER.length];
   const sel = document.getElementById("bgm-mood");
@@ -1646,7 +1550,6 @@ function nextBGMTrack() {
 function loadCustomBGM(ev) {
   const file = ev.target.files[0];
   if (!file) return;
-  stopYT();
   if (customAudioUrl) URL.revokeObjectURL(customAudioUrl);
   customAudioUrl = URL.createObjectURL(file);
   if (!customAudioEl) { customAudioEl = new Audio(); customAudioEl.loop = true; }
@@ -1664,47 +1567,23 @@ function loadCustomBGM(ev) {
   showToast(`Looping custom track: ${file.name}`);
 }
 
-// ==================== DYNAMIC OFFICIAL PLAYSTATION CATEGORIES ====================
+// ==================== SCALABLE CHUNKED ARCHIVE ENGINE (GAPFILES.COM) ====================
+const CFG = window.GAPFILES_CONFIG || { indexBase: "data", bulkBase: "data", mediaBase: "media", buildVersion: "" };
+const VQ = CFG.buildVersion ? `?v=${encodeURIComponent(CFG.buildVersion)}` : "";
+
+let MANIFEST = null;
 let FORUM_CATEGORIES = [];
-
-function buildDynamicCategories() {
-  const data = window.KRASH_SCRAPED_ARCHIVE;
-  const catPriority = [
-    "PlayStation®3", "PSP® (PlayStation®Portable)", "PlayStation 2",
-    "PlayStation®Network", "PlayStation®Home", "General Discussion",
-    "Action & Adventure", "Shooter", "Socom: US Navy Seals", "Killzone",
-    "Role Playing", "Racing", "Fighting", "Sports", "Music", "Puzzle",
-    "Warhawk", "Off-Topic", "Announcements", "MVP Boards", "Message Archives"
-  ];
-  const byCat = {};
-  if (data && data.boards) {
-    Object.values(data.boards).forEach(b => {
-      if (!b || !b.id) return;
-      const c = b.cat || "General Discussion";
-      if (!byCat[c]) byCat[c] = [];
-      byCat[c].push({ id: b.id, title: b.title || b.id, desc: b.desc || "" });
-    });
-  }
-  const catNames = Object.keys(byCat).sort((a, b) => {
-    const ia = catPriority.indexOf(a);
-    const ib = catPriority.indexOf(b);
-    if (ia !== -1 && ib !== -1) return ia - ib;
-    if (ia !== -1) return -1;
-    if (ib !== -1) return 1;
-    return a.localeCompare(b);
-  });
-  FORUM_CATEGORIES = catNames.map(name => ({
-    name,
-    boards: byCat[name].sort((a, b) => a.title.localeCompare(b.title))
-  }));
-}
-
-// ==================== LOAD PURE ARCHIVE DATA (NO EPISODE 1 OVERLAYS) ====================
-const THREADS = {};
-const INDEX_ONLY = [];
-const SEARCH_INDEX = {};
+let BOARDS_BY_ID = {};
+const THREADS = {};              // Full loaded threads cache: threadId -> full thread object
+const CHUNK_PROMISES = {};       // "boardId:chunkIdx" -> Promise
+const BOARD_INDEX_CACHE = {};    // boardId -> { boardId, chunks, indexOnlyCount, threads: [...] }
+const INDEX_ONLY_CACHE = {};     // boardId -> [ { id, boardId, title, pages, source }, ... ]
+let ALL_META_LIST = null;        // Lazy-loaded lightweight thread headers across all boards
+let ALL_META_BY_ID = {};         // threadId -> header
+let ALL_META_PROMISE = null;
+let ALL_MEMBERS_LOADED = false;
+let ALL_MEMBERS_PROMISE = null;
 const MEMBERS_MAP = {};
-const USER_AVATARS = {};
 const YEAR_COUNTS = {};
 let ARCHIVE_STATS = { fullThreads: 0, totalPosts: 0, indexTitles: 0, mediaImages: 0, members: 0, matchedAvatars: 0 };
 
@@ -1719,111 +1598,164 @@ function escapeHtml(str) {
 
 function resolveImg(src) {
   if (!src) return "";
-  if (window.KRASH_ARCHIVE_IMAGES && window.KRASH_ARCHIVE_IMAGES[src]) return window.KRASH_ARCHIVE_IMAGES[src];
-  return src;
+  if (/^(https?:|data:|\/)/i.test(src)) return src;
+  const base = String(CFG.mediaBase || "media").replace(/\/+$/, "");
+  return `${base}/${src.replace(/^\/+/, "")}`;
 }
 
 function formatBody(text) {
   return escapeHtml(text).replace(/\r?\n/g, "<br/>");
 }
 
-function extractYear(dateStr) {
-  const m = String(dateStr || "").match(/\b(20\d{2})\b/);
-  return m ? m[1] : "";
+function pad3(n) {
+  return String(Number(n) || 0).padStart(3, "0");
 }
 
-function parseDateMs(dateStr) {
-  const s = String(dateStr || "").trim();
-  const m = s.match(/^(\d{2})-(\d{2})-(\d{4})/);
-  if (m) return new Date(`${m[3]}-${m[1]}-${m[2]}T00:00:00`).getTime() || 0;
-  const m2 = s.match(/^(\d{4})-(\d{2})-(\d{2})/);
-  if (m2) return new Date(`${m2[1]}-${m2[2]}-${m2[3]}T00:00:00`).getTime() || 0;
-  return 0;
+async function fetchJson(url) {
+  const res = await fetch(url);
+  if (!res.ok) throw new Error(`HTTP ${res.status} loading ${url}`);
+  return await res.json();
 }
 
-function loadPureArchive() {
-  const data = window.KRASH_SCRAPED_ARCHIVE;
-  if (!data || !data.threads) return;
-
-  if (data.avatars) {
-    Object.keys(data.avatars).forEach(k => { USER_AVATARS[k.toLowerCase()] = data.avatars[k]; });
-  }
-
-  let postSum = 0;
-  let mediaSum = 0;
-
-  Object.keys(data.threads).forEach(tid => {
-    const t = data.threads[tid];
-    if (!t) return;
-    t.media = Array.isArray(t.media) ? t.media : (t.media ? [t.media] : []);
-    t.tags = Array.isArray(t.tags) ? t.tags : (t.tags ? [t.tags] : []);
-    t.year = extractYear(t.date);
-    t.dateMs = parseDateMs(t.date);
-    if (t.year) YEAR_COUNTS[t.year] = (YEAR_COUNTS[t.year] || 0) + 1;
-
-    THREADS[tid] = t;
-
-    const searchParts = [t.title || "", t.author || "", t.boardId || "", t.origId || t.id || "", t.date || ""];
-    Object.values(t.pages || {}).forEach(arr => {
-      (arr || []).forEach(p => {
-        postSum++;
-        searchParts.push(p.author || "", p.body || "", p.sig || "", p.quote ? (p.quote.text || "") : "");
-        const auth = String(p.author || "").trim();
-        if (auth && auth !== "ArchiveMember" && auth !== "ArchiveUser") {
-          const key = auth.toLowerCase();
-          const av = p.avatarUrl || USER_AVATARS[key] || "";
-          if (!MEMBERS_MAP[key]) {
-            MEMBERS_MAP[key] = {
-              name: auth,
-              color: p.color || "#A5A663",
-              rank: p.rank || "PlayStation Member",
-              forumPosts: p.posts || "—",
-              reg: p.reg || "—",
-              avatarUrl: av,
-              archivedPosts: 0,
-              boards: new Set()
-            };
-          } else if (av && !MEMBERS_MAP[key].avatarUrl) {
-            MEMBERS_MAP[key].avatarUrl = av;
-          }
-          MEMBERS_MAP[key].archivedPosts++;
-          MEMBERS_MAP[key].boards.add(t.boardId);
-        }
-      });
-    });
-    mediaSum += t.media.length;
-    SEARCH_INDEX[tid] = searchParts.join(" ").toLowerCase();
+function buildDynamicCategories() {
+  const catPriority = [
+    "PlayStation®3", "PSP® (PlayStation®Portable)", "PlayStation 2",
+    "PlayStation®Network", "PlayStation®Home", "General Discussion",
+    "Action & Adventure", "Shooter", "Socom: US Navy Seals", "Killzone",
+    "Role Playing", "Racing", "Fighting", "Sports", "Music", "Puzzle",
+    "Warhawk", "Off-Topic", "Announcements", "MVP Boards", "Message Archives"
+  ];
+  const byCat = {};
+  BOARDS_BY_ID = (MANIFEST && MANIFEST.boards) ? MANIFEST.boards : {};
+  Object.values(BOARDS_BY_ID).forEach(b => {
+    if (!b || !b.id) return;
+    const c = b.cat || "General Discussion";
+    if (!byCat[c]) byCat[c] = [];
+    byCat[c].push(b);
   });
-
-  if (Array.isArray(data.indexOnly)) {
-    data.indexOnly.forEach(item => {
-      INDEX_ONLY.push({
-        id: String(item.id),
-        boardId: item.boardId,
-        title: item.title,
-        pages: item.pages || "1",
-        source: item.source || ""
-      });
-    });
-  }
-
-  ARCHIVE_STATS = {
-    fullThreads: Object.keys(THREADS).length,
-    totalPosts: postSum,
-    indexTitles: INDEX_ONLY.length,
-    mediaImages: mediaSum,
-    members: Object.keys(MEMBERS_MAP).length,
-    matchedAvatars: Object.keys(USER_AVATARS).length
-  };
+  const catNames = Object.keys(byCat).sort((a, b) => {
+    const ia = catPriority.indexOf(a);
+    const ib = catPriority.indexOf(b);
+    if (ia !== -1 && ib !== -1) return ia - ib;
+    if (ia !== -1) return -1;
+    if (ib !== -1) return 1;
+    return a.localeCompare(b);
+  });
+  FORUM_CATEGORIES = catNames.map(name => ({
+    name,
+    boards: byCat[name].sort((a, b) => (a.title || a.id).localeCompare(b.title || b.id))
+  }));
 }
 
-buildDynamicCategories();
-loadPureArchive();
+function registerMembers(list) {
+  (list || []).forEach(m => {
+    if (!m || !m.name) return;
+    const key = m.name.toLowerCase();
+    MEMBERS_MAP[key] = {
+      name: m.name,
+      color: m.color || "#A5A663",
+      rank: m.rank || "PlayStation Member",
+      forumPosts: m.forumPosts || "—",
+      reg: m.reg || "—",
+      avatarUrl: m.avatarUrl || "",
+      archivedPosts: m.archivedPosts || 0,
+      boards: new Set(Array.isArray(m.boards) ? m.boards : [])
+    };
+  });
+}
+
+async function ensureAllMeta() {
+  if (ALL_META_LIST) return ALL_META_LIST;
+  if (ALL_META_PROMISE) return ALL_META_PROMISE;
+  ALL_META_PROMISE = (async () => {
+    const count = (MANIFEST && MANIFEST.metaChunks) || 0;
+    const idxBase = String(CFG.indexBase || "data").replace(/\/+$/, "");
+    const parts = [];
+    for (let i = 0; i < count; i++) {
+      parts.push(fetchJson(`${idxBase}/meta/chunk_${pad3(i)}.json${VQ}`));
+    }
+    const arrays = await Promise.all(parts);
+    const merged = [];
+    arrays.forEach(arr => {
+      (arr || []).forEach(hdr => {
+        merged.push(hdr);
+        ALL_META_BY_ID[hdr.id] = hdr;
+      });
+    });
+    ALL_META_LIST = merged;
+    return merged;
+  })();
+  return ALL_META_PROMISE;
+}
+
+async function ensureBoardIndex(boardId) {
+  if (BOARD_INDEX_CACHE[boardId]) return BOARD_INDEX_CACHE[boardId];
+  const idxBase = String(CFG.indexBase || "data").replace(/\/+$/, "");
+  const data = await fetchJson(`${idxBase}/boards/b_${encodeURIComponent(boardId)}/index.json${VQ}`);
+  (data.threads || []).forEach(hdr => { ALL_META_BY_ID[hdr.id] = hdr; });
+  BOARD_INDEX_CACHE[boardId] = data;
+  return data;
+}
+
+async function ensureBoardIndexOnly(boardId) {
+  if (INDEX_ONLY_CACHE[boardId]) return INDEX_ONLY_CACHE[boardId];
+  const bInfo = BOARDS_BY_ID[boardId];
+  if (bInfo && !bInfo.indexTitles) {
+    INDEX_ONLY_CACHE[boardId] = [];
+    return [];
+  }
+  const bulkBase = String(CFG.bulkBase || "data").replace(/\/+$/, "");
+  try {
+    const arr = await fetchJson(`${bulkBase}/boards/b_${encodeURIComponent(boardId)}/index_only.json${VQ}`);
+    INDEX_ONLY_CACHE[boardId] = Array.isArray(arr) ? arr : [];
+  } catch (e) {
+    INDEX_ONLY_CACHE[boardId] = [];
+  }
+  return INDEX_ONLY_CACHE[boardId];
+}
+
+async function ensureThreadChunk(boardId, chunkIdx) {
+  const key = `${boardId}:${chunkIdx}`;
+  if (CHUNK_PROMISES[key]) return CHUNK_PROMISES[key];
+  const bulkBase = String(CFG.bulkBase || "data").replace(/\/+$/, "");
+  const url = `${bulkBase}/boards/b_${encodeURIComponent(boardId)}/threads_${pad3(chunkIdx)}.json${VQ}`;
+  CHUNK_PROMISES[key] = fetchJson(url).then(chunkObj => {
+    Object.keys(chunkObj || {}).forEach(tid => {
+      const t = chunkObj[tid];
+      if (!t) return;
+      t.media = Array.isArray(t.media) ? t.media : (t.media ? [t.media] : []);
+      t.tags = Array.isArray(t.tags) ? t.tags : (t.tags ? [t.tags] : []);
+      THREADS[tid] = t;
+    });
+    return chunkObj;
+  }).catch(err => {
+    delete CHUNK_PROMISES[key];
+    throw err;
+  });
+  return CHUNK_PROMISES[key];
+}
+
+async function ensureAllMembers() {
+  if (ALL_MEMBERS_LOADED) return;
+  if (ALL_MEMBERS_PROMISE) return ALL_MEMBERS_PROMISE;
+  ALL_MEMBERS_PROMISE = (async () => {
+    const count = (MANIFEST && MANIFEST.memberChunks) || 0;
+    const idxBase = String(CFG.indexBase || "data").replace(/\/+$/, "");
+    const parts = [];
+    for (let i = 0; i < count; i++) {
+      parts.push(fetchJson(`${idxBase}/members/chunk_${pad3(i)}.json${VQ}`));
+    }
+    const arrays = await Promise.all(parts);
+    arrays.forEach(arr => registerMembers(arr));
+    ALL_MEMBERS_LOADED = true;
+  })();
+  return ALL_MEMBERS_PROMISE;
+}
 
 // ==================== APP STATE ====================
 let currentView = "home"; // home | board | thread | members
 let currentBoardId = "all";
-let currentThreadId = Object.keys(THREADS)[0] || "";
+let currentThreadId = "";
 let currentPageNum = "1";
 let activeYearFilter = "";
 let activeBoardFilter = "full"; // full | all | media | index
@@ -1832,6 +1764,7 @@ let boardListPage = 1;
 let membersPage = 1;
 const PAGE_SIZE = 50;
 let searchDebounce = null;
+let renderTicket = 0;
 
 function setActiveNav(id) {
   document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
@@ -1840,11 +1773,13 @@ function setActiveNav(id) {
 }
 
 function boardDisplayName(boardId) {
-  for (const cat of FORUM_CATEGORIES) {
-    const b = cat.boards.find(x => x.id === boardId);
-    if (b) return b.title;
-  }
+  if (BOARDS_BY_ID[boardId] && BOARDS_BY_ID[boardId].title) return BOARDS_BY_ID[boardId].title;
   return boardId === "all" ? "All Forums" : boardId;
+}
+
+function showLoading(msg) {
+  const ws = document.getElementById("workspace");
+  ws.innerHTML = `<div class="side-box" style="margin:24px auto;max-width:540px;"><div class="side-head">GAPFILES.COM ARCHIVE</div><div class="side-body" style="padding:20px;text-align:center;color:var(--text-muted);font-family:var(--font-mono);">${escapeHtml(msg)}</div></div>`;
 }
 
 function goHome() {
@@ -1875,25 +1810,59 @@ function openBoard(boardId = "all", yearFilter = "", filterMode = null) {
   window.scrollTo({ top: 0, behavior: "instant" });
 }
 
-function openActiveThread() {
-  if (currentThreadId && THREADS[currentThreadId]) {
+async function openActiveThread() {
+  if (currentThreadId && (THREADS[currentThreadId] || ALL_META_BY_ID[currentThreadId])) {
     openThread(currentThreadId, currentPageNum || "1");
-  } else {
-    const first = Object.values(THREADS).sort((a, b) => (b.replies || 0) - (a.replies || 0))[0];
-    if (first) openThread(first.id, Object.keys(first.pages)[0]);
+    return;
+  }
+  const meta = await ensureAllMeta();
+  if (meta && meta.length > 0) {
+    openThread(meta[0].id, "1", meta[0].boardId, meta[0].chunk);
   }
 }
 
-function openThread(threadId, pageNum = "1") {
+async function openThread(threadId, pageNum = "1", boardIdHint = "", chunkHint = null) {
   playClick(680, 0.04);
-  const t = THREADS[threadId];
-  if (!t) return;
+  const myTicket = ++renderTicket;
   currentView = "thread";
   currentThreadId = threadId;
-  currentBoardId = t.boardId;
-  const pKeys = Object.keys(t.pages);
-  currentPageNum = t.pages[String(pageNum)] ? String(pageNum) : pKeys[0];
   setActiveNav("nav-thread");
+
+  if (!THREADS[threadId]) {
+    let bId = boardIdHint;
+    let cIdx = chunkHint;
+    let hdr = ALL_META_BY_ID[threadId];
+    if (!hdr && (!bId || cIdx === null || cIdx === undefined)) {
+      showLoading("Locating archived thread...");
+      await ensureAllMeta();
+      hdr = ALL_META_BY_ID[threadId];
+    }
+    if (hdr) {
+      bId = bId || hdr.boardId;
+      if (cIdx === null || cIdx === undefined) cIdx = hdr.chunk;
+    }
+    if (!bId || cIdx === null || cIdx === undefined) {
+      showToast("Thread not found in archive index.");
+      return;
+    }
+    showLoading(`Loading ${boardDisplayName(bId)} chunk #${Number(cIdx) + 1}...`);
+    try {
+      await ensureThreadChunk(bId, cIdx);
+    } catch (err) {
+      if (myTicket !== renderTicket) return;
+      showLoading(`Could not load thread chunk (${err.message}). If R2 is not uploaded yet, check config.js.`);
+      return;
+    }
+  }
+  if (myTicket !== renderTicket) return;
+
+  const t = THREADS[threadId];
+  if (!t) return;
+  currentBoardId = t.boardId;
+  // Preload board index in background so Prev/Next Topic buttons work across chunks
+  ensureBoardIndex(t.boardId).catch(() => {});
+  const pKeys = Object.keys(t.pages || {});
+  currentPageNum = (t.pages && t.pages[String(pageNum)]) ? String(pageNum) : (pKeys[0] || "1");
   document.getElementById("crumbs").innerHTML =
     `<span onclick="goHome()">PlayStation.com Forums</span> &raquo; ` +
     `<span onclick="openBoard('${escapeHtml(t.boardId)}')">${escapeHtml(boardDisplayName(t.boardId))}</span> &raquo; ` +
@@ -1916,40 +1885,26 @@ function openMembers() {
 // ==================== RENDER FORUM DIRECTORY HOME ====================
 function renderHome() {
   const ws = document.getElementById("workspace");
-
-  // Compute live per-board stats + latest thread naturally
-  const statsByBoard = {};
-  Object.values(THREADS).forEach(t => {
-    if (!statsByBoard[t.boardId]) statsByBoard[t.boardId] = { threads: 0, posts: 0, idx: 0, latest: null };
-    const st = statsByBoard[t.boardId];
-    st.threads++;
-    st.posts += (t.replies || 0);
-    if (!st.latest || (t.dateMs || 0) > (st.latest.dateMs || 0)) st.latest = t;
-  });
-  INDEX_ONLY.forEach(r => {
-    if (!statsByBoard[r.boardId]) statsByBoard[r.boardId] = { threads: 0, posts: 0, idx: 0, latest: null };
-    statsByBoard[r.boardId].idx++;
-  });
+  if (!MANIFEST) { showLoading("Loading PlayStation.com Archive index..."); return; }
 
   const catsHtml = FORUM_CATEGORIES.map(cat => {
     const rows = cat.boards.map(b => {
-      const c = statsByBoard[b.id] || { threads: 0, posts: 0, idx: 0, latest: null };
-      const lat = c.latest;
+      const lat = b.latest;
       const latestHtml = lat ? `
-        <div class="board-latest" onclick="event.stopPropagation();openThread('${escapeHtml(lat.id)}','1')" title="Jump to thread">
+        <div class="board-latest" onclick="event.stopPropagation();openThread('${escapeHtml(lat.id)}','1','${escapeHtml(b.id)}',${Number(lat.chunk || 0)})" title="Jump to thread">
           <div class="board-latest-title">${escapeHtml(lat.title)}</div>
           <div class="board-latest-meta">by ${escapeHtml(lat.author)} &bull; ${escapeHtml(lat.date || 'Archived')}</div>
         </div>
-      ` : `<div class="board-latest"><div class="board-latest-meta">No threads loaded yet</div></div>`;
+      ` : `<div class="board-latest"><div class="board-latest-meta">Index titles only</div></div>`;
 
       return `
-        <div class="board-row" onclick="openBoard('${b.id}','','full')">
-          <div class="board-ico">${c.threads}</div>
+        <div class="board-row" onclick="openBoard('${escapeHtml(b.id)}','','${b.fullThreads > 0 ? 'full' : 'index'}')">
+          <div class="board-ico">${b.fullThreads || 0}</div>
           <div>
-            <div class="board-name">${escapeHtml(b.title)}${c.idx > 0 ? `<span class="count-pill">+${c.idx} index</span>` : ''}</div>
-            <div class="board-desc">${escapeHtml(b.desc)}</div>
+            <div class="board-name">${escapeHtml(b.title)}${b.indexTitles > 0 ? `<span class="count-pill">+${b.indexTitles.toLocaleString()} index</span>` : ''}</div>
+            <div class="board-desc">${escapeHtml(b.desc || '')}</div>
           </div>
-          <div class="board-posts">${c.posts.toLocaleString()}<small>posts</small></div>
+          <div class="board-posts">${(b.posts || 0).toLocaleString()}<small>posts</small></div>
           ${latestHtml}
         </div>
       `;
@@ -1974,10 +1929,7 @@ function renderHome() {
     `<span class="year-chip" onclick="openBoard('all','${y}','full')">${y} (${YEAR_COUNTS[y]})</span>`
   ).join("");
 
-  // Dynamic top posters from the actual community archive
-  const topMembers = Object.values(MEMBERS_MAP)
-    .sort((a, b) => b.archivedPosts - a.archivedPosts)
-    .slice(0, 18);
+  const topMembers = (MANIFEST.topMembers || []).slice(0, 18);
   const membersHtml = topMembers.map(m =>
     `<span class="online-user" style="color:${m.color}" onclick="openUserProfile('${escapeHtml(m.name)}')">${escapeHtml(m.name)}</span>`
   ).join(" ");
@@ -1997,8 +1949,8 @@ function renderHome() {
             </div>
             <div style="display:flex;flex-direction:column;gap:5px;">
               <button class="dock-btn active" style="width:100%;" onclick="openBoard('all','','full')">Browse All Readable Threads</button>
-              <button class="dock-btn" style="width:100%;" onclick="openBoard('all','','media')">Threads With Archived Images (${ARCHIVE_STATS.mediaImages})</button>
-              <button class="dock-btn" style="width:100%;" onclick="openBoard('all','','all')">All Threads + Index Archive</button>
+              <button class="dock-btn" style="width:100%;" onclick="openBoard('all','','media')">Threads With Archived Images (${ARCHIVE_STATS.mediaImages.toLocaleString()})</button>
+              <button class="dock-btn" style="width:100%;" onclick="openMembers()">Browse Community Members (${ARCHIVE_STATS.members.toLocaleString()})</button>
             </div>
           </div>
         </div>
@@ -2030,15 +1982,47 @@ function setBoardFilter(mode) { activeBoardFilter = mode; boardListPage = 1; ren
 function setBoardSort(val) { activeSort = val; boardListPage = 1; renderBoard(); }
 function setBoardPage(pg) { boardListPage = Math.max(1, pg); renderBoard(); window.scrollTo({ top: 0, behavior: "instant" }); }
 
-function renderBoard() {
+async function renderBoard() {
   const ws = document.getElementById("workspace");
+  const myTicket = ++renderTicket;
   const q = (document.getElementById("global-search").value || "").trim().toLowerCase();
 
-  let fullList = Object.values(THREADS).filter(t => {
+  let sourceThreads = [];
+  let idxSource = [];
+
+  try {
+    if (currentBoardId !== "all" && !q && !activeYearFilter) {
+      if (!BOARD_INDEX_CACHE[currentBoardId]) showLoading(`Loading ${boardDisplayName(currentBoardId)} index...`);
+      const bi = await ensureBoardIndex(currentBoardId);
+      if (myTicket !== renderTicket) return;
+      sourceThreads = bi.threads || [];
+      if (activeBoardFilter === "all" || activeBoardFilter === "index") {
+        idxSource = await ensureBoardIndexOnly(currentBoardId);
+        if (myTicket !== renderTicket) return;
+      }
+    } else {
+      if (!ALL_META_LIST) showLoading("Loading global thread index...");
+      sourceThreads = await ensureAllMeta();
+      if (myTicket !== renderTicket) return;
+      if (currentBoardId !== "all" && (activeBoardFilter === "all" || activeBoardFilter === "index" || q)) {
+        idxSource = await ensureBoardIndexOnly(currentBoardId);
+        if (myTicket !== renderTicket) return;
+      }
+    }
+  } catch (err) {
+    if (myTicket !== renderTicket) return;
+    showLoading(`Error loading board index: ${err.message}`);
+    return;
+  }
+
+  let fullList = sourceThreads.filter(t => {
     if (activeYearFilter && t.year !== activeYearFilter) return false;
     if (currentBoardId !== "all" && !q && t.boardId !== currentBoardId) return false;
-    if (activeBoardFilter === "media" && (!t.media || t.media.length === 0)) return false;
-    if (q && !(SEARCH_INDEX[t.id] || "").includes(q)) return false;
+    if (activeBoardFilter === "media" && !(t.mediaCount > 0)) return false;
+    if (q) {
+      const hay = `${t.title || ""} ${t.author || ""} ${t.boardId || ""} ${t.origId || t.id || ""} ${t.date || ""} ${(t.authors || []).join(" ")}`.toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
     return true;
   });
 
@@ -2046,15 +2030,13 @@ function renderBoard() {
     if (activeSort === "newest") return (b.dateMs || 0) - (a.dateMs || 0);
     if (activeSort === "oldest") return (a.dateMs || 9999999999999) - (b.dateMs || 9999999999999);
     if (activeSort === "title") return (a.title || "").localeCompare(b.title || "");
-    // default natural activity: replies desc, then newest
     const rDiff = (b.replies || 0) - (a.replies || 0);
     return rDiff !== 0 ? rDiff : (b.dateMs || 0) - (a.dateMs || 0);
   });
 
   let idxList = [];
-  if (!activeYearFilter && (activeBoardFilter === "all" || activeBoardFilter === "index" || (q && activeBoardFilter !== "media"))) {
-    idxList = INDEX_ONLY.filter(r => {
-      if (currentBoardId !== "all" && !q && r.boardId !== currentBoardId) return false;
+  if (!activeYearFilter && idxSource.length > 0 && (activeBoardFilter === "all" || activeBoardFilter === "index" || (q && activeBoardFilter !== "media"))) {
+    idxList = idxSource.filter(r => {
       if (q && !(r.title || "").toLowerCase().includes(q) && !String(r.id).includes(q)) return false;
       return true;
     });
@@ -2078,14 +2060,14 @@ function renderBoard() {
   const rowsHtml = slice.map(entry => {
     if (entry.kind === "full") {
       const t = entry.item;
-      const pKeys = Object.keys(t.pages);
-      const pgPills = pKeys.length > 1
-        ? `<span class="pg-mini">[ ${pKeys.slice(0, 6).map(p => `<span onclick="event.stopPropagation();openThread('${escapeHtml(t.id)}','${escapeHtml(p)}')">${escapeHtml(p)}</span>`).join("")} ]</span>`
+      const pCount = Math.max(1, Number(t.pagesCount || 1));
+      const pgPills = pCount > 1
+        ? `<span class="pg-mini">[ ${Array.from({ length: Math.min(6, pCount) }, (_, idx) => `<span onclick="event.stopPropagation();openThread('${escapeHtml(t.id)}','${idx + 1}','${escapeHtml(t.boardId)}',${Number(t.chunk || 0)})">${idx + 1}</span>`).join("")} ]</span>`
         : "";
-      const imgBadge = (t.media && t.media.length > 0) ? `<span class="media-badge">${t.media.length} IMG</span>` : "";
+      const imgBadge = (t.mediaCount > 0) ? `<span class="media-badge">${t.mediaCount} IMG</span>` : "";
       const bTag = currentBoardId === "all" ? `<span style="font-family:var(--font-mono);font-size:9px;color:var(--text-muted);margin-right:5px;">[${escapeHtml(t.boardId)}]</span>` : "";
       return `
-        <tr class="t-row" onclick="openThread('${escapeHtml(t.id)}','${escapeHtml(pKeys[0])}')">
+        <tr class="t-row" onclick="openThread('${escapeHtml(t.id)}','1','${escapeHtml(t.boardId)}',${Number(t.chunk || 0)})">
           <td style="font-family:var(--font-mono);color:var(--text-muted);font-size:10px;">#${escapeHtml(t.origId || t.id)}</td>
           <td>${bTag}<span class="t-link">${escapeHtml(t.title)}</span>${pgPills}${imgBadge}</td>
           <td style="text-align:center;font-family:var(--font-mono);">${t.replies}</td>
@@ -2119,6 +2101,10 @@ function renderBoard() {
       </div>
     </div>
   ` : "";
+
+  const emptyMsg = (currentBoardId === "all" && activeBoardFilter === "index")
+    ? 'Index-only titles are loaded per board to keep the site fast. Pick any board from Forum Home to browse its archived index titles.'
+    : 'No matching threads in this view.';
 
   ws.innerHTML = `
     <div class="board-toolbar">
@@ -2162,7 +2148,7 @@ function renderBoard() {
         </tr>
       </thead>
       <tbody>
-        ${rowsHtml || '<tr><td colspan="5" style="text-align:center;padding:24px;color:var(--text-muted);">No matching threads in this view.</td></tr>'}
+        ${rowsHtml || `<tr><td colspan="5" style="text-align:center;padding:24px;color:var(--text-muted);">${emptyMsg}</td></tr>`}
       </tbody>
     </table>
     ${pagerHtml}
@@ -2190,7 +2176,8 @@ function buildPostHtml(p, idx) {
     ? `<div class="sig-banners">${sigImgsArr.map(s => `<img class="sig-banner-img" src="${escapeHtml(resolveImg(s))}" loading="lazy" alt="Signature banner" onclick="openMediaModal('${escapeHtml(s)}')" />`).join("")}</div>`
     : "";
   const sigHtml = (p.sig || sigBannersHtml) ? `<div class="post-sig">${sigBannersHtml}${p.sig ? escapeHtml(p.sig) : ""}</div>` : "";
-  const avUrl = p.avatarUrl || USER_AVATARS[String(p.author || "").toLowerCase()] || "";
+  const mem = MEMBERS_MAP[String(p.author || "").toLowerCase()];
+  const avUrl = p.avatarUrl || (mem && mem.avatarUrl) || "";
   const avatarInner = avUrl
     ? `<img class="avatar-img" src="${escapeHtml(resolveImg(avUrl))}" loading="lazy" alt="${safeAuthor}" />`
     : escapeHtml((p.author || "PS").slice(0, 8).toUpperCase());
@@ -2240,6 +2227,7 @@ function buildPostHtml(p, idx) {
 function renderThread() {
   const ws = document.getElementById("workspace");
   const t = THREADS[currentThreadId];
+  if (!t) return;
   const posts = t.pages[currentPageNum] || [];
   const pKeys = Object.keys(t.pages);
 
@@ -2247,17 +2235,24 @@ function renderThread() {
     `<button class="page-btn ${k === currentPageNum ? 'active' : ''}" onclick="openThread('${escapeHtml(t.id)}','${escapeHtml(k)}')">Page ${escapeHtml(k)}</button>`
   ).join("");
 
-  const sameBoardIds = Object.keys(THREADS).filter(id => THREADS[id].boardId === t.boardId);
-  const threadIds = sameBoardIds.length > 1 ? sameBoardIds : Object.keys(THREADS);
-  const tIdx = Math.max(0, threadIds.indexOf(t.id));
-  const prevId = threadIds[(tIdx - 1 + threadIds.length) % threadIds.length];
-  const nextId = threadIds[(tIdx + 1) % threadIds.length];
+  const bi = BOARD_INDEX_CACHE[t.boardId];
+  let prevEntry = null, nextEntry = null;
+  if (bi && bi.threads && bi.threads.length > 1) {
+    const idx = Math.max(0, bi.threads.findIndex(x => x.id === t.id));
+    prevEntry = bi.threads[(idx - 1 + bi.threads.length) % bi.threads.length];
+    nextEntry = bi.threads[(idx + 1) % bi.threads.length];
+  } else {
+    const loadedIds = Object.keys(THREADS).filter(id => THREADS[id].boardId === t.boardId);
+    const ids = loadedIds.length > 1 ? loadedIds : Object.keys(THREADS);
+    const idx = Math.max(0, ids.indexOf(t.id));
+    prevEntry = { id: ids[(idx - 1 + ids.length) % ids.length], boardId: t.boardId, chunk: null };
+    nextEntry = { id: ids[(idx + 1) % ids.length], boardId: t.boardId, chunk: null };
+  }
 
   const snap = (t.snapshots && t.snapshots[currentPageNum]) || (t.snapshots && Object.values(t.snapshots)[0]) || null;
-  const snapLinks = snap ? `
-    
-    ${snap.wayback ? `<a class="mini-tool-btn" href="${escapeHtml(snap.wayback)}" target="_blank">Wayback Archive</a>` : ''}
-  ` : "";
+  const snapLinks = snap && snap.wayback
+    ? `<a class="mini-tool-btn" href="${escapeHtml(snap.wayback)}" target="_blank">Wayback Archive</a>`
+    : "";
 
   const mediaHtml = (t.media && t.media.length > 0) ? `
     <div class="media-strip">
@@ -2268,6 +2263,9 @@ function renderThread() {
     </div>
   ` : "";
 
+  const prevClick = prevEntry ? `openThread('${escapeHtml(prevEntry.id)}','1','${escapeHtml(prevEntry.boardId || t.boardId)}',${prevEntry.chunk !== null && prevEntry.chunk !== undefined ? Number(prevEntry.chunk) : 'null'})` : '';
+  const nextClick = nextEntry ? `openThread('${escapeHtml(nextEntry.id)}','1','${escapeHtml(nextEntry.boardId || t.boardId)}',${nextEntry.chunk !== null && nextEntry.chunk !== undefined ? Number(nextEntry.chunk) : 'null'})` : '';
+
   ws.innerHTML = `
     <div class="thread-action-bar">
       <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
@@ -2276,8 +2274,8 @@ function renderThread() {
         ${snapLinks}
       </div>
       <div style="display:flex;gap:6px;">
-        <button class="mini-tool-btn" onclick="openThread('${escapeHtml(prevId)}','1')">&laquo; Previous Topic</button>
-        <button class="mini-tool-btn" onclick="openThread('${escapeHtml(nextId)}','1')">Next Topic &raquo;</button>
+        <button class="mini-tool-btn" onclick="${prevClick}">&laquo; Previous Topic</button>
+        <button class="mini-tool-btn" onclick="${nextClick}">Next Topic &raquo;</button>
       </div>
     </div>
     <div class="jump-bar">
@@ -2298,8 +2296,21 @@ function renderThread() {
 // ==================== RENDER MEMBERS DIRECTORY ====================
 function setMembersPage(pg) { membersPage = Math.max(1, pg); renderMembers(); window.scrollTo({ top: 0, behavior: "instant" }); }
 
-function renderMembers() {
+async function renderMembers() {
   const ws = document.getElementById("workspace");
+  const myTicket = ++renderTicket;
+  if (!ALL_MEMBERS_LOADED) {
+    showLoading("Loading Community Members Directory...");
+    try {
+      await ensureAllMembers();
+    } catch (err) {
+      if (myTicket !== renderTicket) return;
+      showLoading(`Error loading members directory: ${err.message}`);
+      return;
+    }
+    if (myTicket !== renderTicket) return;
+  }
+
   const q = (document.getElementById("global-search").value || "").trim().toLowerCase();
   let list = Object.values(MEMBERS_MAP).filter(m => !q || m.name.toLowerCase().includes(q) || m.rank.toLowerCase().includes(q));
   list.sort((a, b) => b.archivedPosts - a.archivedPosts || a.name.localeCompare(b.name));
@@ -2356,15 +2367,47 @@ function renderMembers() {
 // ==================== MODALS, PROFILES, REPLY, SEARCH ====================
 function closeModal(id) { document.getElementById(id).classList.remove("open"); }
 
+function openAboutModal() {
+  playClick(600, 0.04);
+  const boardsCnt = Object.keys(BOARDS_BY_ID).length || (ARCHIVE_STATS.boards || 175);
+  document.getElementById("about-body").innerHTML = `
+    <div style="font-size:12px;line-height:1.65;color:var(--text-primary);">
+      <div style="color:var(--accent-bright);font-family:var(--font-mono);font-weight:bold;font-size:11px;margin-bottom:8px;letter-spacing:0.05em;">
+        PRESERVING BOARDSUS.PLAYSTATION.COM (2002&ndash;2010)
+      </div>
+      <p style="margin-bottom:10px;">
+        <strong>GAPFILES.COM</strong> is an ongoing, community-funded digital preservation project led by <strong style="color:#fff;">@KRASHPROJECT</strong> to rescue the classic US PlayStation.com Message Boards (PS2, PSP, PS3, PlayStation Underground &amp; G.A.P., SOCOM, Metal Gear Solid, Killzone, and more) from disappearing forever.
+      </p>
+      <p style="margin-bottom:10px;">
+        We are actively running a <strong>60-day full-archive Wayback Machine scrape across all 175 official boards (2002&ndash;2010)</strong>, consolidating duplicate snapshots, restoring avatars and thread images, and publishing them in a fast, classic Lithium-style reader. New threads and boards are added regularly as the scrape progresses.
+      </p>
+      <div style="padding:8px 10px;background:#090909;border:1px solid var(--metallic-border);font-family:var(--font-mono);font-size:10.5px;color:var(--text-muted);margin-bottom:12px;">
+        CURRENTLY INDEXED: <strong style="color:#fff;">${boardsCnt}</strong> boards &bull;
+        <strong style="color:#fff;">${(ARCHIVE_STATS.fullThreads || 0).toLocaleString()}</strong> readable threads &bull;
+        <strong style="color:#fff;">${(ARCHIVE_STATS.totalPosts || 0).toLocaleString()}</strong> posts &bull;
+        <strong style="color:#fff;">${(ARCHIVE_STATS.indexTitles || 0).toLocaleString()}</strong> index titles &bull;
+        <strong style="color:#fff;">${(ARCHIVE_STATS.members || 0).toLocaleString()}</strong> members
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:6px;">
+        <a class="dock-btn active" style="text-decoration:none;" href="https://www.youtube.com/@KRASHPROJECT" target="_blank" rel="noopener">YouTube (@KRASHPROJECT)</a>
+        <a class="dock-btn" style="text-decoration:none;" href="https://www.youtube.com/@KRASHPROJECT/membership" target="_blank" rel="noopener">Join Channel Membership</a>
+        <a class="dock-btn" style="text-decoration:none;border-color:var(--accent);color:#fff;" href="https://ko-fi.com/krash32126" target="_blank" rel="noopener">&#9829; Support Hosting (Ko-fi)</a>
+      </div>
+    </div>
+  `;
+  document.getElementById("about-modal").classList.add("open");
+}
+
 function openMediaModal(src) {
   playClick(640, 0.04);
+  const resolved = resolveImg(src);
   document.getElementById("media-inner").innerHTML = `
     <div class="cat-header">
       <span>ARCHIVED IMAGE // ${escapeHtml(src.split('/').pop())}</span>
       <button class="mini-tool-btn" onclick="closeModal('media-modal')">Close (Esc)</button>
     </div>
     <div style="padding:18px;text-align:center;background:#080808;">
-      <img src="${escapeHtml(resolveImg(src))}" alt="Archived media" style="max-width:100%;max-height:72vh;border:1px solid var(--metallic-border);" />
+      <img src="${escapeHtml(resolved)}" alt="Archived media" style="max-width:100%;max-height:72vh;border:1px solid var(--metallic-border);" />
     </div>
   `;
   document.getElementById("media-modal").classList.add("open");
@@ -2376,9 +2419,12 @@ function openUserProfileIdx(idx) {
   if (p) openUserProfile(p.author || "PlayStation_Member");
 }
 
-function openUserProfile(handle) {
+async function openUserProfile(handle) {
   playClick(580, 0.04);
   const key = String(handle || "").toLowerCase();
+  if (!MEMBERS_MAP[key] && !ALL_MEMBERS_LOADED) {
+    try { await ensureAllMembers(); } catch (e) {}
+  }
   const m = MEMBERS_MAP[key] || {
     name: handle, color: "#A5A663", rank: "PlayStation.com Member",
     forumPosts: "—", reg: "—", archivedPosts: 0, boards: new Set()
@@ -2537,13 +2583,33 @@ window.addEventListener("keydown", (e) => {
   if (k === "escape") {
     closeModal("media-modal");
     closeModal("profile-modal");
+    closeModal("about-modal");
     closeModal("mod-modal");
     closeModal("reply-modal");
   }
 });
 
-// Init Forum Home
-goHome();
+// Init Forum Home via lightweight manifest.json
+async function initArchive() {
+  if (window.location.protocol === "file:") {
+    showLoading("Open via PREVIEW_GAPFILES_LOCALLY.bat (http://localhost:8788) or https://gapfiles.com — browsers block loading JSON chunks from file:// paths.");
+    return;
+  }
+  showLoading("Loading PlayStation.com Archive manifest...");
+  try {
+    const idxBase = String(CFG.indexBase || "data").replace(/\/+$/, "");
+    MANIFEST = await fetchJson(`${idxBase}/manifest.json${VQ}`);
+    Object.keys(MANIFEST.years || {}).forEach(y => { YEAR_COUNTS[y] = MANIFEST.years[y]; });
+    ARCHIVE_STATS = MANIFEST.stats || ARCHIVE_STATS;
+    registerMembers(MANIFEST.topMembers || []);
+    buildDynamicCategories();
+    goHome();
+  } catch (err) {
+    showLoading(`Failed to load archive manifest: ${err.message}`);
+  }
+}
+
+initArchive();
 </script>
 </body>
 </html>
