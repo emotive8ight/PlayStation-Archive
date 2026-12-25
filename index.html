@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="referrer" content="strict-origin-when-cross-origin" />
 <title>PlayStation.com Forums — Classic US Message Boards Archive</title>
 <style>
   :root {
@@ -281,6 +282,16 @@
   }
   @media (max-width: 920px) {
     .home-grid { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 720px) {
+    .cat-col-bar { grid-template-columns: 38px 1fr 64px; }
+    .cat-col-bar > div:nth-child(4) { display: none; }
+    .board-row { grid-template-columns: 38px 1fr 64px; }
+    .board-latest { display: none; }
+    .search-mini input { width: 100%; min-width: 160px; }
+    .thread-table th:nth-child(1), .thread-table td:nth-child(1),
+    .thread-table th:nth-child(5), .thread-table td:nth-child(5) { display: none; }
+    .sig-banner-img { max-width: 100%; }
   }
 
   .cat-block {
@@ -1125,14 +1136,32 @@
 </div>
 
 <!-- CLEAN AMBIENT AUDIO & VIEW BAR -->
+<div id="yt-audio-host" style="display:none;position:fixed;bottom:52px;right:14px;width:244px;background:#0b0b0a;border:1px solid var(--accent);box-shadow:0 6px 24px rgba(0,0,0,0.85);z-index:60;">
+  <div style="display:flex;justify-content:space-between;align-items:center;padding:3px 7px;background:linear-gradient(180deg,#2a2a28,#171716);border-bottom:1px solid var(--metallic-border);font-family:var(--font-mono);font-size:9.5px;color:#e4e4e0;">
+    <span id="yt-now-label">PLAYSTATION OST</span>
+    <button class="mini-tool-btn" style="padding:0 5px;font-size:9px;" onclick="stopBGM()" title="Stop Music">✕</button>
+  </div>
+  <div style="width:242px;height:136px;background:#000;overflow:hidden;">
+    <div id="yt-audio-player"></div>
+  </div>
+</div>
 <div id="audio-bar">
   <div class="bar-group">
     <button class="dock-btn" id="btn-bgm" onclick="toggleBGM()">&#9835; Music: OFF (B)</button>
     <select class="bgm-select" id="bgm-mood" onchange="changeBGMMood(this.value)">
-      <option value="midnight">Midnight Pause (Overmono Vibe)</option>
-      <option value="ps2fog">2004 PS2 Memory Fog</option>
-      <option value="ps3xmb">2006 PS3 XMB Drift</option>
+      <optgroup label="Classic PlayStation OSTs (YouTube)">
+        <option value="yt:playlist">PS Nostalgia Radio (All 3 Loop)</option>
+        <option value="yt:mgo1">MGO1 — Lobby Menu Music</option>
+        <option value="yt:socom2">SOCOM II — Theme Song</option>
+        <option value="yt:lbp">LittleBigPlanet — The Gardens</option>
+      </optgroup>
+      <optgroup label="Copyright-Free Ambient Synth (OBS Safe)">
+        <option value="midnight" selected>Midnight Pause (Overmono Vibe)</option>
+        <option value="ps2fog">2004 PS2 Memory Fog</option>
+        <option value="ps3xmb">2006 PS3 XMB Drift</option>
+      </optgroup>
     </select>
+    <button class="dock-btn" id="btn-bgm-next" onclick="nextBGMTrack()" title="Next Track (N)">&#9197;</button>
     <input class="bgm-vol" id="bgm-vol" type="range" min="0" max="100" value="35" title="Music Volume" oninput="setBGMVolume(this.value)" />
     <button class="dock-btn" onclick="document.getElementById('bgm-file-import').click()" title="Load a local MP3/WAV/OGG track">+ Track</button>
     <input id="bgm-file-import" type="file" accept="audio/*" style="display:none" onchange="loadCustomBGM(event)" />
@@ -1279,7 +1308,7 @@ function registerVoice(osc, gain) {
 }
 
 function playAmbientChord() {
-  if (!bgmPlaying || bgmMood === "custom" || !audioCtx || !bgmFilter) return;
+  if (!bgmPlaying || bgmMood === "custom" || isYTMood(bgmMood) || !audioCtx || !bgmFilter) return;
   const preset = AMBIENT_PRESETS[bgmMood] || AMBIENT_PRESETS.midnight;
   const chord = preset.chords[bgmChordStep % preset.chords.length];
   bgmChordStep++;
@@ -1327,7 +1356,7 @@ function playAmbientChord() {
   for (let d = 0; d < dropCount; d++) {
     const delayMs = 600 + d * Math.floor((preset.chordMs - 1400) / dropCount) + Math.floor(Math.random() * 450);
     const tid = setTimeout(() => {
-      if (!bgmPlaying || bgmMood === "custom" || !audioCtx || !bgmFilter) return;
+      if (!bgmPlaying || bgmMood === "custom" || isYTMood(bgmMood) || !audioCtx || !bgmFilter) return;
       const nFreq = chord.bells[Math.floor(Math.random() * chord.bells.length)];
       const t0 = audioCtx.currentTime;
       const bell = audioCtx.createOscillator();
@@ -1349,6 +1378,143 @@ function playAmbientChord() {
   bgmTimers.push(setTimeout(playAmbientChord, preset.chordMs - 900));
 }
 
+const YT_TRACKS = {
+  "yt:mgo1":   { id: "rmCaeN1k9Mk", label: "MGO1 — Lobby Menu Music" },
+  "yt:socom2": { id: "9HJcjmCYMCM", label: "SOCOM II — Theme Song" },
+  "yt:lbp":    { id: "RVv8LOb96Mc", label: "LittleBigPlanet — The Gardens" }
+};
+const YT_PLAYLIST_KEYS = ["yt:mgo1", "yt:socom2", "yt:lbp"];
+const TRACK_CYCLE_ORDER = ["yt:mgo1", "yt:socom2", "yt:lbp", "midnight", "ps2fog", "ps3xmb"];
+let ytPlaylistIdx = 0;
+let ytPlayer = null;
+let ytApiReady = false;
+let ytApiLoading = false;
+let ytPendingVideoId = null;
+let ytConsecutiveErrors = 0;
+
+function isYTMood(mood) {
+  return mood === "yt:playlist" || Boolean(YT_TRACKS[mood]);
+}
+
+function getTargetYTVideo(mood) {
+  if (mood === "yt:playlist") return YT_TRACKS[YT_PLAYLIST_KEYS[ytPlaylistIdx % YT_PLAYLIST_KEYS.length]];
+  return YT_TRACKS[mood] || YT_TRACKS["yt:mgo1"];
+}
+
+function setYTDockVisible(show, label) {
+  const host = document.getElementById("yt-audio-host");
+  if (host) host.style.display = show ? "block" : "none";
+  const lbl = document.getElementById("yt-now-label");
+  if (lbl && label) lbl.textContent = label.slice(0, 30);
+}
+
+function ensureYouTubeAPI() {
+  if (ytApiReady || ytApiLoading) return;
+  ytApiLoading = true;
+  window.onYouTubeIframeAPIReady = () => {
+    ytApiReady = true;
+    if (ytPendingVideoId && bgmPlaying && isYTMood(bgmMood)) {
+      playYTVideo(ytPendingVideoId);
+    }
+  };
+  const tag = document.createElement("script");
+  tag.src = "https://www.youtube.com/iframe_api";
+  tag.async = true;
+  tag.onerror = () => {
+    ytApiLoading = false;
+    setYTDockVisible(false);
+    showToast("YouTube audio unavailable offline — switch to built-in synth or + Track");
+  };
+  document.head.appendChild(tag);
+}
+
+function playYTVideo(videoId) {
+  if (location.protocol === "file:") {
+    bgmPlaying = false;
+    updateBGMButtonUI();
+    setYTDockVisible(false);
+    showToast("YouTube blocks embeds from local file:// — open via GitHub Pages or drop MP3s with + Track");
+    return;
+  }
+  const activeTrack = getTargetYTVideo(bgmMood);
+  setYTDockVisible(true, activeTrack ? activeTrack.label : "PLAYSTATION OST");
+  ytPendingVideoId = videoId;
+  if (!ytApiReady || !window.YT || !window.YT.Player) {
+    ensureYouTubeAPI();
+    return;
+  }
+  const vol100 = Math.round(bgmVolume * 100);
+  if (ytPlayer && typeof ytPlayer.loadVideoById === "function") {
+    try {
+      ytPlayer.setVolume(vol100);
+      ytPlayer.loadVideoById(videoId);
+      ytPlayer.playVideo();
+      return;
+    } catch (e) {}
+  }
+  const pVars = { autoplay: 1, controls: 1, rel: 0, modestbranding: 1, playsinline: 1, iv_load_policy: 3, origin: location.origin };
+  ytPlayer = new window.YT.Player("yt-audio-player", {
+    height: "136",
+    width: "242",
+    videoId: videoId,
+    playerVars: pVars,
+    events: {
+      onReady: (ev) => {
+        try {
+          const ifr = ev.target.getIframe && ev.target.getIframe();
+          if (ifr) {
+            ifr.setAttribute("referrerpolicy", "strict-origin-when-cross-origin");
+            ifr.setAttribute("allow", "autoplay; encrypted-media; picture-in-picture");
+          }
+          ev.target.setVolume(Math.round(bgmVolume * 100));
+          if (bgmPlaying && isYTMood(bgmMood)) ev.target.playVideo();
+          else ev.target.pauseVideo();
+        } catch (e) {}
+      },
+      onStateChange: (ev) => {
+        if (!bgmPlaying || !isYTMood(bgmMood)) return;
+        if (ev.data === window.YT.PlayerState.PLAYING) {
+          ytConsecutiveErrors = 0;
+        } else if (ev.data === window.YT.PlayerState.ENDED) {
+          ytConsecutiveErrors = 0;
+          if (bgmMood === "yt:playlist") {
+            ytPlaylistIdx = (ytPlaylistIdx + 1) % YT_PLAYLIST_KEYS.length;
+            const nextT = getTargetYTVideo("yt:playlist");
+            playYTVideo(nextT.id);
+            showToast(`Now playing: ${nextT.label}`);
+          } else {
+            try { ev.target.seekTo(0); ev.target.playVideo(); } catch (e) {}
+          }
+        }
+      },
+      onError: (ev) => {
+        const track = getTargetYTVideo(bgmMood);
+        ytConsecutiveErrors++;
+        if (bgmMood === "yt:playlist" && ytConsecutiveErrors < YT_PLAYLIST_KEYS.length) {
+          ytPlaylistIdx = (ytPlaylistIdx + 1) % YT_PLAYLIST_KEYS.length;
+          const fallback = getTargetYTVideo("yt:playlist");
+          showToast(`Embed blocked (${ev.data}) on ${track.label} — trying ${fallback.label}`);
+          setTimeout(() => { if (bgmPlaying && bgmMood === "yt:playlist") playYTVideo(fallback.id); }, 400);
+        } else {
+          stopYT();
+          bgmPlaying = false;
+          updateBGMButtonUI();
+          showToast(`YouTube embed blocked (err ${ev.data}) — use built-in synth or load MP3s with + Track`);
+        }
+      }
+    }
+  });
+}
+
+function stopYT() {
+  ytPendingVideoId = null;
+  ytConsecutiveErrors = 0;
+  setYTDockVisible(false);
+  if (ytPlayer && typeof ytPlayer.pauseVideo === "function") {
+    try { ytPlayer.pauseVideo(); } catch (e) {}
+  }
+}
+
 function updateBGMButtonUI() {
   const btn = document.getElementById("btn-bgm");
   if (!btn) return;
@@ -1361,6 +1527,14 @@ function startBGM() {
   updateBGMButtonUI();
   clearBGMTimers();
   stopActiveVoices(0.2);
+  if (isYTMood(bgmMood)) {
+    if (customAudioEl) { try { customAudioEl.pause(); } catch (e) {} }
+    if (audioCtx && bgmMasterGain) bgmMasterGain.gain.setTargetAtTime(0.0001, audioCtx.currentTime, 0.2);
+    const t = getTargetYTVideo(bgmMood);
+    playYTVideo(t.id);
+    return;
+  }
+  stopYT();
   if (bgmMood === "custom" && customAudioEl) {
     customAudioEl.volume = bgmVolume;
     customAudioEl.play().catch(() => {});
@@ -1378,6 +1552,7 @@ function stopBGM() {
   bgmPlaying = false;
   clearBGMTimers();
   stopActiveVoices(0.35);
+  stopYT();
   updateBGMButtonUI();
   if (customAudioEl) { try { customAudioEl.pause(); } catch (e) {} }
   if (audioCtx && bgmMasterGain) {
@@ -1390,18 +1565,26 @@ function stopBGM() {
 function toggleBGM() {
   if (bgmPlaying) {
     stopBGM();
-    showToast("Ambient music paused");
+    showToast("Music paused");
   } else {
     startBGM();
-    const sel = document.getElementById("bgm-mood");
-    showToast(`Now playing: ${sel ? sel.options[sel.selectedIndex].text : bgmMood}`);
+    if (bgmMood === "yt:playlist") {
+      const t = getTargetYTVideo("yt:playlist");
+      showToast(`Now playing: ${t.label} (Radio Loop)`);
+    } else {
+      const sel = document.getElementById("bgm-mood");
+      showToast(`Now playing: ${sel ? sel.options[sel.selectedIndex].text : bgmMood}`);
+    }
   }
 }
 
 function setBGMVolume(val) {
   bgmVolume = Math.max(0, Math.min(1, Number(val) / 100));
   if (customAudioEl) customAudioEl.volume = bgmVolume;
-  if (bgmPlaying && bgmMood !== "custom" && audioCtx && bgmMasterGain) {
+  if (ytPlayer && typeof ytPlayer.setVolume === "function") {
+    try { ytPlayer.setVolume(Math.round(bgmVolume * 100)); } catch (e) {}
+  }
+  if (bgmPlaying && !isYTMood(bgmMood) && bgmMood !== "custom" && audioCtx && bgmMasterGain) {
     bgmMasterGain.gain.setTargetAtTime(bgmVolume * 0.72, audioCtx.currentTime, 0.12);
   }
 }
@@ -1411,25 +1594,59 @@ function changeBGMMood(mood) {
   clearBGMTimers();
   stopActiveVoices(0.35);
   if (customAudioEl && mood !== "custom") { try { customAudioEl.pause(); } catch (e) {} }
+  if (!isYTMood(mood)) stopYT();
   if (bgmPlaying) {
-    if (mood === "custom" && customAudioEl) {
+    if (isYTMood(mood)) {
+      if (audioCtx && bgmMasterGain) bgmMasterGain.gain.setTargetAtTime(0.0001, audioCtx.currentTime, 0.2);
+      const t = getTargetYTVideo(mood);
+      playYTVideo(t.id);
+      showToast(`Switched music: ${t.label}${mood === "yt:playlist" ? " (Radio Loop)" : ""}`);
+    } else if (mood === "custom" && customAudioEl) {
       if (audioCtx && bgmMasterGain) bgmMasterGain.gain.setTargetAtTime(0.0001, audioCtx.currentTime, 0.2);
       customAudioEl.volume = bgmVolume;
       customAudioEl.play().catch(() => {});
+      const sel = document.getElementById("bgm-mood");
+      if (sel) showToast(`Switched music: ${sel.options[sel.selectedIndex].text}`);
     } else {
       ensureBGMBus();
       bgmMasterGain.gain.setTargetAtTime(bgmVolume * 0.72, audioCtx.currentTime, 0.4);
       bgmChordStep = 0;
       bgmTimers.push(setTimeout(() => { if (bgmPlaying) playAmbientChord(); }, 220));
+      const sel = document.getElementById("bgm-mood");
+      if (sel) showToast(`Switched music: ${sel.options[sel.selectedIndex].text}`);
     }
-    const sel = document.getElementById("bgm-mood");
-    if (sel) showToast(`Switched music: ${sel.options[sel.selectedIndex].text}`);
+  } else if (isYTMood(mood)) {
+    // Auto-start when user explicitly picks one of the Classic PlayStation OSTs
+    startBGM();
+    const t = getTargetYTVideo(mood);
+    showToast(`Now playing: ${t.label}${mood === "yt:playlist" ? " (Radio Loop)" : ""}`);
   }
+}
+
+function nextBGMTrack() {
+  if (bgmMood === "yt:playlist") {
+    ytPlaylistIdx = (ytPlaylistIdx + 1) % YT_PLAYLIST_KEYS.length;
+    if (!bgmPlaying) startBGM();
+    else {
+      const t = getTargetYTVideo("yt:playlist");
+      playYTVideo(t.id);
+      showToast(`Now playing: ${t.label} (Radio Loop)`);
+    }
+    return;
+  }
+  const curIdx = TRACK_CYCLE_ORDER.indexOf(bgmMood);
+  const nextMood = TRACK_CYCLE_ORDER[(curIdx + 1) % TRACK_CYCLE_ORDER.length];
+  const sel = document.getElementById("bgm-mood");
+  if (sel) sel.value = nextMood;
+  bgmMood = nextMood;
+  if (!bgmPlaying) startBGM();
+  else changeBGMMood(nextMood);
 }
 
 function loadCustomBGM(ev) {
   const file = ev.target.files[0];
   if (!file) return;
+  stopYT();
   if (customAudioUrl) URL.revokeObjectURL(customAudioUrl);
   customAudioUrl = URL.createObjectURL(file);
   if (!customAudioEl) { customAudioEl = new Audio(); customAudioEl.loop = true; }
@@ -1447,39 +1664,40 @@ function loadCustomBGM(ev) {
   showToast(`Looping custom track: ${file.name}`);
 }
 
-// ==================== NATURAL FORUM CATEGORIES ====================
-const FORUM_CATEGORIES = [
-  {
-    name: "PlayStation Consoles & General",
-    boards: [
-      { id: "pslounge", title: "PlayStation Lounge", desc: "Want to talk about something PlayStation related, but don't know where to post it? Put it here!" },
-      { id: "ps3", title: "PLAYSTATION®3 General", desc: "Discuss PLAYSTATION 3 hardware, Blu-ray, Sixaxis, PSN, and next-gen PlayStation gaming." },
-      { id: "psx2", title: "PlayStation®2", desc: "Talk about PlayStation 2 games, hardware, Network Adaptor setup, and classic PS2 favorites." },
-      { id: "psxunderground", title: "PlayStation Underground", desc: "PlayStation Underground, Gamer Advisory Panel (G.A.P.), demo discs, and beta testing." }
-    ]
-  },
-  {
-    name: "PlayStation Game Series",
-    boards: [
-      { id: "mgs", title: "Metal Gear Solid Series", desc: "Metal Gear Solid, MGS2, MGS3: Subsistence, Metal Gear Online, and stealth discussion." }
-    ]
-  },
-  {
-    name: "Community & Tech",
-    boards: [
-      { id: "techcentral", title: "Tech Central", desc: "HDTVs, networking, PC hardware, audio/video hookups, and technical discussion." },
-      { id: "general", title: "General Discussion", desc: "Everything outside PlayStation — movies, music, sports, and community chat." },
-      { id: "offtopic", title: "Off-Topic", desc: "Random discussions, debates, polls, and everyday community hangout threads." }
-    ]
-  },
-  {
-    name: "Official PlayStation.com News & Help",
-    boards: [
-      { id: "announcements", title: "Forum Information & Help", desc: "Official Community News, Rules of Conduct, forum skin updates, and FAQs." },
-      { id: "siteannouncements", title: "PlayStation.com Site News", desc: "Official PlayStation.com announcements, game previews, and community highlights." }
-    ]
+// ==================== DYNAMIC OFFICIAL PLAYSTATION CATEGORIES ====================
+let FORUM_CATEGORIES = [];
+
+function buildDynamicCategories() {
+  const data = window.KRASH_SCRAPED_ARCHIVE;
+  const catPriority = [
+    "PlayStation®3", "PSP® (PlayStation®Portable)", "PlayStation 2",
+    "PlayStation®Network", "PlayStation®Home", "General Discussion",
+    "Action & Adventure", "Shooter", "Socom: US Navy Seals", "Killzone",
+    "Role Playing", "Racing", "Fighting", "Sports", "Music", "Puzzle",
+    "Warhawk", "Off-Topic", "Announcements", "MVP Boards", "Message Archives"
+  ];
+  const byCat = {};
+  if (data && data.boards) {
+    Object.values(data.boards).forEach(b => {
+      if (!b || !b.id) return;
+      const c = b.cat || "General Discussion";
+      if (!byCat[c]) byCat[c] = [];
+      byCat[c].push({ id: b.id, title: b.title || b.id, desc: b.desc || "" });
+    });
   }
-];
+  const catNames = Object.keys(byCat).sort((a, b) => {
+    const ia = catPriority.indexOf(a);
+    const ib = catPriority.indexOf(b);
+    if (ia !== -1 && ib !== -1) return ia - ib;
+    if (ia !== -1) return -1;
+    if (ib !== -1) return 1;
+    return a.localeCompare(b);
+  });
+  FORUM_CATEGORIES = catNames.map(name => ({
+    name,
+    boards: byCat[name].sort((a, b) => a.title.localeCompare(b.title))
+  }));
+}
 
 // ==================== LOAD PURE ARCHIVE DATA (NO EPISODE 1 OVERLAYS) ====================
 const THREADS = {};
@@ -1599,6 +1817,7 @@ function loadPureArchive() {
   };
 }
 
+buildDynamicCategories();
 loadPureArchive();
 
 // ==================== APP STATE ====================
@@ -2314,6 +2533,7 @@ window.addEventListener("keydown", (e) => {
   if (k === "r") toggleCRT();
   if (k === "m") toggleSFX();
   if (k === "b") toggleBGM();
+  if (k === "n") nextBGMTrack();
   if (k === "escape") {
     closeModal("media-modal");
     closeModal("profile-modal");
